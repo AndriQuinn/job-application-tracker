@@ -11,7 +11,12 @@
 }
 
 @theme inline {
-
+  --color-hover-bg-gray: #161b22;
+  --color-darkgray: #21262d;
+  --color-gray: #8b949e;
+  --color-black: #0d1117;
+  --color-cyan: #5de0e6;
+  --color-transparent-black: rgba(13, 17, 23, .95);
 }
 
 .text-gradient-blue {
@@ -21,74 +26,11 @@
   background-clip: text !important;
 }
 
-.text-white {
-  color: var(--white);
-}
-
-.text-gray {
-  color: var(--gray);
-}
-
-.text-cyan {
-  color: var(--cyan)
-}
-
-.border-darkgray {
-  border: 1px solid var(--dark-gray)
-}
 
 .box-shadow-cyan-bottom {
   box-shadow: 0rem 1rem 16rem -1.5rem var(--cyan);
 }
 
-.border-cyan {
-  border: 1px solid var(--cyan)
-}
-
-.bg-black {
-  background-color: var(--black);
-}
-
 .bg-gradient-blue {
   background: var(--grad) !important; 
-}
-
-.bg-dark-black {
-  background-color: var(--dark-black);
-}
-
-.border-gray {
-  border: 1px solid var(--gray)
-}
-
-.border-gray-bottom {
-  border-bottom: 1px solid var(--gray)
-}
-
-.border-gray-transition {
-  border: 1px solid var(--gray)
-}
-
-.border-gray-transition:hover {
-  border: 1px solid var(--white)
-}
-
-.text-link-transition {
-  color: var(--gray)
-}
-
-.text-link-transition:hover {
-  color: var(--white);
-}
-
-.custom-gray-border-bottom {
-  border-bottom: 1px solid var(--dark-gray)
-}
-
-.bg-black-transition {
-  background-color: var(--black);
-}
-
-.bg-black-transition:hover {
-  background-color: var(--dark-gray);
 }
