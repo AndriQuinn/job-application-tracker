@@ -1,6 +1,3 @@
-
-"use client"
-
 import "@/app/globals.css"
 import LinkButton from "@/components/buttons/LinkButton"
 

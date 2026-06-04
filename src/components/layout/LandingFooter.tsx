@@ -1,6 +1,5 @@
 import "@/app/globals.css";
 import TextBox from "@/components/TextBox";
-import Image from "next/image";
 
 export default function LandingFooter() {
     return (

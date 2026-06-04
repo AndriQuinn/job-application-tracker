@@ -2,16 +2,12 @@
 
 :root {
   --grad: linear-gradient(135deg, #5de0e6 0%, #004aad 100%);
-  --dark-black: rgba(13, 17, 23, .95);
-  --gray: #8b949e;
-  --white: #e6edf3;
-  --black: #0d1117;
   --cyan: #5de0e6;
-  --dark-gray: #21262d;
+  
 }
 
 @theme inline {
-  --color-hover-bg-gray: #161b22;
+  --color-lightgray: #161b22;
   --color-darkgray: #21262d;
   --color-gray: #8b949e;
   --color-black: #0d1117;

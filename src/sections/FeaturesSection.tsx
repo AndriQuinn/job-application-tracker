@@ -41,7 +41,7 @@ function FeaturesList() {
 
 function FeatureBox({ icon: Icon, label, text, alt }: FeatureBoxProps) {
     return (
-        <div className="flex flex-col bg-black transition hover:bg-darkgray text-white p-6 border border-darkgray cyan-shadow gap-y-4"> 
+        <div className="flex flex-col bg-black transition hover:bg-lightgray text-white p-6 border border-darkgray cyan-shadow gap-y-4"> 
             <div className="flex justify-center border-cyan items-center p-2 rounded-lg w-fit ">  
                 <IconComponent icon={Icon} alt={alt} size={16}/>
             </div>

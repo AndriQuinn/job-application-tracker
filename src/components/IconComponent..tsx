@@ -1,6 +1,5 @@
 import Image from "next/image"
 import { ButtonBase } from "@/types/ButtonBase"
-import { LucideIcon } from "lucide-react"
 
 type IconProps = Pick<ButtonBase, "size" | "alt"  | "className" | "icon" >
 

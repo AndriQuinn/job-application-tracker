@@ -1,14 +1,12 @@
-import { LucideIcon } from "lucide-react";
 import { robotoCondensed } from "@/fonts/Fonts";
-import ButtonIcon from "@/components/buttons/ButtonIcon";
+import LinkButton from "@/components/buttons/LinkButton";
 
 export default function AuthPage() {
     return (
         <main className="flex flex-col justify-center items-center text-center h-dvh gap-y-5">
             <Header/>
-            <AuthForm/>
+            <AuthSection/>
             <Footer/>
-            
         </main>
     )
 }
@@ -22,16 +20,49 @@ function Header() {
     )
 }
 
+function AuthSection() {
+    return (
+            <div className="flex flex-col rounded-xl border-gray gap-y-10 p-8 bg-lightgray border border-abc">
+                <AuthMethod/>
+                <AuthForm/>                
+                <CTASection/>
+            </div>
+    )
+}
+
+function AuthMethod() {
+    return (
+        <div className="flex flex-row p-[3px] w-full text-center bg-black rounded-sm">
+            <LinkButton label="Sign in" className="flex-1 p-1 text-white font-bold bg-darkgray rounded-sm"/>
+            <LinkButton label="Sign up" className="flex-1 p-1 text-gray font-bold rounded-sm"/>
+        </div>
+    )
+}
+
 function AuthForm() {
     return (
-        <form className="flex flex-col justify-center rounded-xl border-gray gap-y-2 p-6">
-            <label className="text-xs font-semibold text-gray"> Email </label>
-            <input className="bg-white"/>
-            <label className="text-xs font-semibold text-gray"> Password  </label>
-            <input className="bg-white"/>
+        <form className="flex flex-col justify-center gap-y-2">
+            <label className="text-xs font-semibold text-left text-gray"> Email </label>
+            <input className="bg-black border border-gray rounded-md text-xs text-white p-2 transition focus:border-cyan focus:outline-none w-60 mx-1 placeholder:text-gray" placeholder="you@gmail.com"/>
+            <label className="text-xs font-semibold text-left text-gray"> Password  </label>
+            <input className="bg-black border border-gray rounded-md text-xs text-white p-2 transition focus:border-cyan focus:outline-none w-60 mx-1 placeholder:text-gray" type="password"/>
             <a className="text-xs font-semibold cursor-pointer text-cyan text-right"> Forgot password? </a>
-            
         </form>
+    )
+}
+
+function CTASection() {
+    return(
+        <div className="flex flex-col items-center gap-y-5 w-full">
+            <LinkButton label="Sign in" className="font-semibold py-2 text-white w-full bg-gradient-blue"/>
+            <div className="flex items-center gap-x-3 w-full ">
+                <div className="flex-1 h-px bg-gray"></div>
+                <span className="text-sm text-gray">or</span>
+                <div className="flex-1 h-px bg-gray"></div>
+            </div>
+            <LinkButton label="Continue with Google" className="font-semibild py-2 bg-darkgray border border-gray text-white w-full" icon={"/google.svg"}/>
+            <LinkButton label="Continue with GitHub" className="font-semibild py-2 bg-darkgray border border-gray text-white w-full" icon={"/github.svg"}/>
+        </div>
     )
 }
 
