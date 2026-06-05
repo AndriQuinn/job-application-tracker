@@ -21,6 +21,6 @@ function Logo(){
 
 function CTAButton() {
     return (
-        <LinkButton external="" icon={"/github.svg"} label={"GitHub"} arialLabel="github-link" className="text-white py-2 px-4 border border-darkgray transition hover:border-white"/>
+        <LinkButton external="" icon={"/github.svg"} label={"GitHub"} arialLabel="github-link" className="text-white rounded-lg py-2 px-4 border border-darkgray transition hover:border-white"/>
     )
 }

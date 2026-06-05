@@ -44,13 +44,13 @@ function CTAButtons({className}: {className?: string}) {
                 icon={LogIn}
                 label="Get started free "
                 arialLabel="get started free"
-                className="bg-gradient-blue text-white py-3 px-5 shadow-1xl transition cyan-shadow font-semibold hover:-translate-y-1 md:py-3 md:px-6"
+                className="bg-gradient-blue text-white py-3 px-5 shadow-1xl rounded-lg transition cyan-shadow font-semibold hover:-translate-y-1 md:py-3 md:px-6"
                 href="/auth"
             />
             <LinkButton
                 label="View demo"
                 arialLabel="view demo"
-                className="border border-darkgray py-3 px-5 text-white md:py-3 md:px-5 transition hover:border-white"
+                className="border border-darkgray py-3 px-5 text-white rounded-lg transition hover:border-white md:py-3 md:px-5"
                 endIcon={MoveRight}
             />
         </div>
@@ -66,7 +66,7 @@ function CTASection() {
         <LinkButton
                 label="Create free account"
                 arialLabel="create free account"
-                className="bg-gradient-blue text-white py-3 px-5 shadow-1xl transition cyan-shadow font-semibold hover:-translate-y-1 md:py-3 md:px-6 "
+                className="bg-gradient-blue text-white py-3 px-5 shadow-1xl transition rounded-lg cyan-shadow font-semibold hover:-translate-y-1 md:py-3 md:px-6 "
             />
       </header>
     </section>    

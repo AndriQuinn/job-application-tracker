@@ -2,7 +2,7 @@ import { LucideIcon } from "lucide-react"
 import IconComponent from "../IconComponent."
 import { ButtonBase } from "@/types/ButtonBase"
 
-type ButtonContentProps = Pick<ButtonBase, "label" | "icon" |  "size" |  "alt" > & {
+type ButtonContentProps = Pick<ButtonBase, "label" | "icon" |  "size" |  "alt"   > & {
     startIcon?: LucideIcon | string
     endIcon?: LucideIcon | string
 }

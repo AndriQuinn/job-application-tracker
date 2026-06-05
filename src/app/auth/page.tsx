@@ -22,7 +22,7 @@ function Header() {
 
 function AuthSection() {
     return (
-            <div className="flex flex-col rounded-xl border-gray gap-y-10 p-8 bg-lightgray border border-abc">
+            <div className="flex flex-col rounded-xl border border-darkgray gap-y-10 p-8 bg-lightgray ">
                 <AuthMethod/>
                 <AuthForm/>                
                 <CTASection/>
@@ -54,14 +54,14 @@ function AuthForm() {
 function CTASection() {
     return(
         <div className="flex flex-col items-center gap-y-5 w-full">
-            <LinkButton label="Sign in" className="font-semibold py-2 text-white w-full bg-gradient-blue"/>
+            <LinkButton label="Sign in" className="font-semibold py-2 text-white w-full rounded-lg bg-gradient-blue"/>
             <div className="flex items-center gap-x-3 w-full ">
-                <div className="flex-1 h-px bg-gray"></div>
+                <div className="flex-1 h-px border border-darkgray"></div>
                 <span className="text-sm text-gray">or</span>
-                <div className="flex-1 h-px bg-gray"></div>
+                <div className="flex-1 h-px border border-darkgray"></div>
             </div>
-            <LinkButton label="Continue with Google" className="font-semibild py-2 bg-darkgray border border-gray text-white w-full" icon={"/google.svg"}/>
-            <LinkButton label="Continue with GitHub" className="font-semibild py-2 bg-darkgray border border-gray text-white w-full" icon={"/github.svg"}/>
+            <LinkButton label="Continue with Google" className="font-semibild py-2 bg-darkgray border border-darkgray text-white w-full rounded-lg" icon={"/google.svg"}/>
+            <LinkButton label="Continue with GitHub" className="font-semibild py-2 bg-darkgray border border-darkgray text-white w-full rounded-lg" icon={"/github.svg"}/>
         </div>
     )
 }

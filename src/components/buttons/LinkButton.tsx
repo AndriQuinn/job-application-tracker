@@ -16,14 +16,14 @@ export default function LinkButton( {label, icon: Icon, arialLabel, href, classN
 
     if (external) {
         return (
-            <a className={`flex justify-center items-center rounded-lg cursor-pointer ${className}`} href={external} aria-label={arialLabel} >
+            <a className={`flex items-center cursor-pointer ${className}`} href={external} aria-label={arialLabel} >
                 {content}
             </a>
         )   
     }
 
     return (
-        <Link className={`flex justify-center items-center rounded-lg cursor-pointer ${className}`} href={href?? "/"} aria-label={arialLabel}> 
+        <Link className={`flex justify-center items-center cursor-pointer ${className}`} href={href?? "/"} aria-label={arialLabel}> 
             {content}
         </Link>
     )

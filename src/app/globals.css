@@ -3,7 +3,7 @@
 :root {
   --grad: linear-gradient(135deg, #5de0e6 0%, #004aad 100%);
   --cyan: #5de0e6;
-  
+  --active-nav: linear-gradient(135deg,rgba(93,224,230,.1), rgba(0,74,173,.1));
 }
 
 @theme inline {
@@ -13,6 +13,9 @@
   --color-black: #0d1117;
   --color-cyan: #5de0e6;
   --color-transparent-black: rgba(13, 17, 23, .95);
+  --color-surface: #f7f8fc;
+  --color-surface-border: #e4e8f0;
+  --color-blue: #004aad;
 }
 
 .text-gradient-blue {
@@ -29,4 +32,8 @@
 
 .bg-gradient-blue {
   background: var(--grad) !important; 
+}
+
+.bg-active-nav {
+  background: var(--active-nav);
 }
