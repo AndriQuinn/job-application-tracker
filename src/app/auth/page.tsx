@@ -61,6 +61,10 @@ function CTASection() {
         window.location.href = `https://github.com/login/oauth/authorize?client_id=${process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID}&scope=read:user,user:email`
     }
 
+    const loginWithGoogle = () => {
+        window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}&redirect_uri=http://localhost:3000/auth/callback/google&response_type=code&scope=openid email profile`
+    }
+
     return(
         <div className="flex flex-col items-center gap-y-5 w-full">
             <LinkButton label="Sign in" className="font-semibold py-2 text-white w-full rounded-lg bg-gradient-blue"/>
@@ -69,7 +73,7 @@ function CTASection() {
                 <span className="text-sm text-gray">or</span>
                 <div className="flex-1 h-px border border-darkgray"></div>
             </div>
-            <LinkButton label="Continue with Google" className="font-semibild py-2 bg-darkgray border border-darkgray text-white w-full rounded-lg" icon={"/google.svg"}/>
+            <ButtonIcon label="Continue with Google" onClick={loginWithGoogle} className="font-semibild py-2 bg-darkgray border border-darkgray text-white w-full rounded-lg" icon={"/google.svg"}/>
             <ButtonIcon label="Continue with GitHub" onClick={loginWithGithub} className="font-semibild py-2 bg-darkgray border border-darkgray text-white w-full rounded-lg" icon={"/github.svg"}/>
         </div>
     )
