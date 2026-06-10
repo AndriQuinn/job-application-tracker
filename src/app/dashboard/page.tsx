@@ -4,6 +4,9 @@ import IconComponent from "@/components/IconComponent.";
 import AppSideBar from "@/components/layout/AppSideBar";
 import { LucideIcon } from "lucide-react";
 import { Plus, Folder, Clock, Activity, Coffee } from "lucide-react";
+import { cookies } from 'next/headers'
+import { jwtVerify } from 'jose'
+import { supabase } from "@/libs/supabase";
 
 type MetricCardProps = {
     icon?: LucideIcon | string
@@ -12,22 +15,24 @@ type MetricCardProps = {
     report: string
 }
 
-export default function DashBoardPage() {
+export default async function DashBoardPage() {
+
     return (
         <div className="grid grid-cols-6 bg-surface min-h-screen">
-            <AppSideBar/>
+            <AppSideBar  />
             <DashBoardContent/>
         </div>
     )
 }
 
 function DashBoardContent() {
+
     return (
         <main className="px-8 py-12 col-span-5 flex flex-col gap-y-8">
             <header className="flex flex-row justify-between items-center">
                 <div className="flex flex-col gap-y-1">
                     <h1 className="text-black text-3xl font-bold"> Dashboard</h1>
-                    <h2 className="text-gray text-md"> Welcome back, John </h2>
+                    <h2 className="text-gray text-md"> Welcome back </h2>
                 </div>
                 <LinkButton icon={Plus}label="Add application" className="px-4 py-2 text-white font-semibold rounded-lg bg-gradient-blue"/>
             </header>

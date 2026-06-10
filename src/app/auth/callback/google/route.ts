@@ -58,7 +58,16 @@ export async function GET(req: NextRequest) {
 }
 
 async function AddNewAccount({ id, name, email, picture_url } : AccountColumn) {
-  const { data, error } = await supabase
+
+  const { data: userExistData, error:userExistError } = await supabase
+    .from('users')
+    .select('id')
+    .eq('id', ("google_"+id))
+    .eq('provider','google')
+    .single()
+
+  if (!userExistData) {
+    const { data, error } = await supabase
     .from('users')
     .insert({
       id: "google_"+id,
@@ -66,7 +75,8 @@ async function AddNewAccount({ id, name, email, picture_url } : AccountColumn) {
       email: email,
       picture_url: picture_url,
       provider: 'google'
-  })
+    })
 
-  if (error) console.log(error)
+    if (error) console.log(error)
+  }
 }
