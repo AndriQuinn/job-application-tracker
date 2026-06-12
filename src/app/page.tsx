@@ -45,7 +45,7 @@ function CTAButtons({className}: {className?: string}) {
                 label="Get started free "
                 arialLabel="get started free"
                 className="bg-gradient-blue text-white py-3 px-5 shadow-1xl rounded-lg transition cyan-shadow font-semibold hover:-translate-y-1 md:py-3 md:px-6"
-                href="/auth"
+                href="/login"
             />
             <LinkButton
                 label="View demo"
@@ -64,7 +64,7 @@ function CTASection() {
         <h1 className={`text-xl text-white font-medium tracking-wider md:text-5xl ${robotoCondensed.className} `}> Start tracking today </h1>
         <p className="text-gray text-lg leading-relaxed text-center md:px-60"> Free forever. No credit card. Built in the open. </p>
         <LinkButton
-          href="/auth"
+          href="/login"
           label="Create free account"
           arialLabel="create free account"
           className="bg-gradient-blue text-white py-3 px-5 shadow-1xl transition rounded-lg cyan-shadow font-semibold hover:-translate-y-1 md:py-3 md:px-6 "
