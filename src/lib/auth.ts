@@ -30,8 +30,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       profile(profile) {
         return {
           id: 'github_'+profile.id,
-          user_id: 'google_'+profile.id,
-          name: profile.login,
+          user_id: 'github_'+profile.id,
+          name: profile.name ?? profile.login,
           email: profile.email ?? "hidden",
           avatar_url: profile.avatar_url,
           provider: 'github',
@@ -51,6 +51,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.providerAccountId = account?.providerAccountId
         token.name = user!.name
         token.email = user!.email
+        token.avatar_url = user.avatar_url
         token.provider = user!.provider
       }
         
@@ -62,6 +63,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       session.user.providerAccountId = token.providerAccountId
       session.user.name = token.name
       session.user.email = token.email
+      session.user.avatar_url = token.avatar_url
       session.user.provider = token.provider
 
       return session
@@ -82,7 +84,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             first_name: user.first_name,
             last_name: user.last_name,
             avatar_url: user.avatar_url,
-            provider: 'google',
+            provider: user.provider,
+          })
+        }
+
+        if (user.provider === 'github') {
+          createUser({
+            id: user.user_id,
+            name: user.name,
+            email: user.email,
+            avatar_url: user.avatar_url,
+            provider: user.provider,
           })
         }
       }

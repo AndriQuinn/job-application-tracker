@@ -18,6 +18,6 @@ export default auth((req) => {
 
 // which routes to protect
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/auth|.*\\.[^/]*$).*)']
+  matcher: ['/((?!_next/static|_next/image|api/auth|.*\\.[^/]*$).*)']
 }
 

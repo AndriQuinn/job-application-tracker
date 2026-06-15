@@ -1,4 +1,3 @@
-
 export type User = {
     id: string | null | undefined
     name: string | null | undefined
@@ -9,3 +8,19 @@ export type User = {
     provider: string | null | undefined
     password?: string | null | undefined
 }
+
+export type UserStat = {
+    applied: number
+    interview: number
+    offer: number
+    rejected: number
+    total: number
+}
+
+export type ApplicationInfo = {
+    company: string
+    position: string
+    status: StatusType
+}
+
+export type StatusType = "applied" | "interview" | "offer" | "rejected";

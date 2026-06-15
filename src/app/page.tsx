@@ -3,8 +3,7 @@ import IconComponent from "@/components/IconComponent.";
 import { LogIn, MoveRight, Dot, Link } from "lucide-react";
 import FeaturesSection from "@/sections/FeaturesSection";
 import { robotoCondensed } from "@/fonts/Fonts";
-import LandingNavBar from "@/components/layout/LandingNavBar";
-import LandingFooter from "@/components/layout/LandingFooter";
+import { LandingFooter, LandingNavBar } from "@/components/layout"
 
 export default function Home() {
   return (

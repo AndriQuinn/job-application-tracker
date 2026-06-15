@@ -16,6 +16,10 @@
   --color-surface: #f7f8fc;
   --color-surface-border: #e4e8f0;
   --color-blue: #004aad;
+  --color-surface2: #f1f4f9;
+  --color-yellow-stat: #f7c948;
+  --color-green-stat: #56d364;
+  --color-red-stat: #f85149;
 }
 
 .text-gradient-blue {
@@ -24,7 +28,6 @@
   -webkit-text-fill-color: transparent !important;
   background-clip: text !important;
 }
-
 
 .box-shadow-cyan-bottom {
   box-shadow: 0rem 1rem 16rem -1.5rem var(--cyan);
