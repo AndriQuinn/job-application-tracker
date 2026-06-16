@@ -40,9 +40,9 @@ function Menu() {
         <div className="flex flex-col items-start justify-center gap-y-10 w-full">
             <div className="flex flex-col gap-y-2 items-start w-full">
                 <h2 className="text-gray text-xs font-semibold uppercase mb-2"> Menu </h2>
-                <LinkButton label="Dashboard" icon={LayoutGrid} size={18} className={`px-2 rounded-md py-1 text-xs justify-start w-full ${ pathName === "/dashboard" ? "bg-active-nav text-blue": "text-gray transition hover:bg-surface hover:text-black"}`}/>
-                <LinkButton label="Application" icon={ChartBarBig} size={18} className={`px-2 rounded-md py-1 text-xs justify-start w-full ${ pathName === "/appplication" ? "bg-active-nav text-blue": "text-gray transition hover:bg-surface hover:text-black"}`}/>
-                <LinkButton label="Cover Letters" icon={PencilLine} size={18} className={`px-2 rounded-md py-1 text-xs justify-start w-full ${ pathName === "/cover-letters" ? "bg-active-nav text-blue": "text-gray transition hover:bg-surface hover:text-black"}`}/>
+                <LinkButton label="Dashboard" href="/dashboard" icon={LayoutGrid} size={18} className={`px-2 rounded-md py-1 text-xs justify-start w-full ${ pathName === "/dashboard" ? "bg-active-nav text-blue": "text-gray transition hover:bg-surface hover:text-black"}`}/>
+                <LinkButton label="Application" href="/applications" icon={ChartBarBig} size={18} className={`px-2 rounded-md py-1 text-xs justify-start w-full ${ pathName === "/appplication" ? "bg-active-nav text-blue": "text-gray transition hover:bg-surface hover:text-black"}`}/>
+                <LinkButton label="Cover Letters" href="/cover-letter" icon={PencilLine} size={18} className={`px-2 rounded-md py-1 text-xs justify-start w-full ${ pathName === "/cover-letters" ? "bg-active-nav text-blue": "text-gray transition hover:bg-surface hover:text-black"}`}/>
             </div>
             <div className="flex flex-col gap-y-3 items-start w-full">
                 <h2 className="text-gray text-xs uppercase mb-2"> Account </h2>

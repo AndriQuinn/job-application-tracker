@@ -21,6 +21,7 @@ export type ApplicationInfo = {
     company: string
     position: string
     status: StatusType
+    date_added: string
 }
 
 export type StatusType = "applied" | "interview" | "offer" | "rejected";

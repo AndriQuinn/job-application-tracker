@@ -53,10 +53,33 @@ export async function getApplicationStats(user_id: string): Promise<UserStat> {
 
 export async function getRecentApplicaiton(user_id: string): Promise<ApplicationInfo[]> {
 
-  const {data, error} = await supabase
+  const { data, error } = await supabase
     .rpc('get_recent_applications', { p_user_id: user_id })
   
   if (data) return data
   console.log('Server error: Something went wrong in fetching applications')
   return []
+}
+
+export async function getAllApplicationsByStatus(user_id: string) {
+
+
+  const [ appliedResult, interviewResult, offerResult, rejectedResult] = await Promise.all([
+    supabase.rpc('get_applied_applications', { p_user_id: user_id }),
+    supabase.rpc('get_interview_applications', { p_user_id: user_id }),
+    supabase.rpc('get_offer_applications', { p_user_id: user_id }),
+    supabase.rpc('get_rejected_applications', { p_user_id: user_id }),
+  ])
+  
+  if (appliedResult.error) console.log(appliedResult.error)
+  if (interviewResult.error) console.log(interviewResult.error)
+  if (offerResult.error) console.log(offerResult.error)
+  if (rejectedResult.error) console.log(rejectedResult.error)
+  
+  return {
+    applied: appliedResult.data as ApplicationInfo[],
+    interview: interviewResult.data as ApplicationInfo[] ,
+    offer: offerResult.data as ApplicationInfo[],
+    rejected: rejectedResult.data as ApplicationInfo[]
+  }
 }
