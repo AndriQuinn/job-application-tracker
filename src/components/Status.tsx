@@ -1,17 +1,28 @@
 import "@/app/globals.css";
 import { StatusType } from "@/types";
 
-
 const StatusIndicator = {
-    applied: <span className="w-2 h-2 rounded-full bg-cyan"></span>,
-    interview: <span className="w-2 h-2 rounded-full bg-yellow-stat"></span>,
-    offer: <span className="w-2 h-2 rounded-full bg-green-stat"></span>,
-    rejected: <span className="w-2 h-2 rounded-full bg-red-stat"></span>
+    applied: {
+        style: "bg-blue-badge-bg text-blue-badge",
+        component: <span className="w-2 h-2 rounded-full bg-cyan"></span>
+    },
+    interview: {
+        style: "bg-yellow-badge-bg text-yellow-badge",
+        component: <span className="w-2 h-2 rounded-full bg-yellow-stat"></span>
+    },
+    offer: {
+        style: "bg-green-badge-bg text-green-badge",
+        component: <span className="w-2 h-2 rounded-full bg-green-stat"></span>
+    },
+    rejected: {
+        style: "bg-red-badge-bg text-red-badge",
+        component: <span className="w-2 h-2 rounded-full bg-red-stat"></span>
+    }
 }
 
 export function StatusIndicatorComponent({ status }: {status: StatusType}) {
     return (
-        StatusIndicator[status]
+        StatusIndicator[status].component
     )
 }
 
@@ -33,10 +44,11 @@ export function StatusContent({ status, company, position }: {status: StatusType
 export function StatusBadge({status} : {status: StatusType}) {
     return (
         <>
-            {status === 'applied' && <span className="text-xs text-semibold bg-cyan p-[1px] rounded-pill"> Applied </span>}
-            {status === 'interview' && <span className="text-xs text-semibold bg-yellow p-[1px] rounded-pill"> Interview </span>}
-            {status === 'offer' && <span className="text-xs text-semibold bg-cyan p-[1px] rounded-pill"> Offer </span>}
-            {status === 'rejected' && <span className="text-xs text-semibold bg-cyan p-[1px] rounded-pill"> Rejected </span>}
+            <span className={`text-[10px] text-semibold py-[2px] px-[8px] rounded-full capitalize ${StatusIndicator[status].style}`}> {status} </span>
+            {/* {status === 'applied' && <span className="text-[10px] text-semibold bg-cyan py-[2px] px-[4px] rounded-full"> Applied </span>}
+            {status === 'interview' && <span className="text-[10px] text-semibold bg-yellow-stat py-[2px] px-[4px] rounded-full"> Interview </span>}
+            {status === 'offer' && <span className="text-[10px] text-semibold bg-cyan py-[2px] px-[4px] rounded-full"> Offer </span>}
+            {status === 'rejected' && <span className="text-[10px] text-semibold bg-cyan py-[2px] px-[4px] rounded-full"> Rejected </span>} */}
         </>
     )
 }

@@ -20,6 +20,14 @@
   --color-yellow-stat: #f7c948;
   --color-green-stat: #56d364;
   --color-red-stat: #f85149;
+  --color-blue-badge: #1a9ca0;
+  --color-yellow-badge: #9a6700;
+  --color-green-badge: #1a7f37;
+  --color-red-badge: #cf222e;
+  --color-blue-badge-bg: rgba(93,224,230,.12);
+  --color-yellow-badge-bg: rgba(247,201,72,.12);
+  --color-green-badge-bg: rgba(86,211,100,.12);
+  --color-red-badge-bg: rgba(248,81,73,.12);
 }
 
 .text-gradient-blue {

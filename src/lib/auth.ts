@@ -2,7 +2,9 @@
 import NextAuth from "next-auth"
 import Google from "next-auth/providers/google"
 import GitHub from "next-auth/providers/github"
-import { createUser, isUserExist } from "./dal"
+// import { createUser, isUserExist } from "./dal"
+import { syncUser } from "./services/auth-service"
+
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
 
@@ -17,8 +19,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           user_id: 'google_'+profile.sub,
           name: profile.name,
           email: profile.email,
-          first_name: profile.given_name,
-          last_name: profile.family_name,
           avatar_url: profile.picture,
           provider: 'google',
         }
@@ -71,33 +71,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
     async signIn({ user }) {
       
-      const userExist = await isUserExist(user.user_id, user.provider!)
-      console.log("signIn user_id: ",user.user_id)
-      console.log("signIn provider: ",user.provider)
-
-      if (!userExist) {
-        if (user.provider === 'google') {
-           createUser({
-            id: user.user_id,
-            name: user.name,
-            email: user.email,
-            first_name: user.first_name,
-            last_name: user.last_name,
-            avatar_url: user.avatar_url,
-            provider: user.provider,
-          })
-        }
-
-        if (user.provider === 'github') {
-          createUser({
-            id: user.user_id,
-            name: user.name,
-            email: user.email,
-            avatar_url: user.avatar_url,
-            provider: user.provider,
-          })
-        }
-      }
+      await syncUser(user)
 
       return true
     }
