@@ -1,15 +1,10 @@
 
-
 'use server';
 
-import { deleteApplication,getAllApplicationsByStatus } from "../dal";
+import { deleteApplication } from "../dal";
 import { revalidatePath } from 'next/cache'
 
-export async function deleteApplicationAction(userId: string, applicationId: string) {
-    await deleteApplication(userId, applicationId)
+export async function deleteApplicationAction(applicationId: string) {
+    await deleteApplication(applicationId)
     revalidatePath('/applications')
-}
-
-export async function getAllApplicationsAction(userId: string) {
-    return await getAllApplicationsByStatus(userId)
 }

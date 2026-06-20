@@ -28,6 +28,9 @@
   --color-yellow-badge-bg: rgba(247,201,72,.12);
   --color-green-badge-bg: rgba(86,211,100,.12);
   --color-red-badge-bg: rgba(248,81,73,.12);
+  --color-delete-bg: #ffebe9;
+  --color-delete-border: #ffc1c0;
+  --color-delete-main: #cf222e;
 }
 
 .text-gradient-blue {

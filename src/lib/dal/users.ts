@@ -1,83 +1,66 @@
 import { UserStat, ApplicationInfo } from "@/types"
-import { supabase } from "../supabase"
+import { createSupabaseServerClient } from "../supabase"
 
-// export async function createUser(user: User) {
+export async function getApplicationStats(): Promise<UserStat> {
 
-//     const { data, error } = await supabase
-//     .from('users')
-//     .insert({
-//       user_id: user.id,
-//       name: user.name,
-//       email: user.email,
-//       avatar_url: user.avatar_url,
-//       provider: user.provider
-//     })
+  const supabaseServer = await createSupabaseServerClient()
 
-//     if (error) console.log(error)
-// }
-
-// export async function isUserExist(user_id: string, provider: string) {
-
-//   const { data: userExistData, error:userExistError } = await supabase
-//     .from('users')
-//     .select('user_id')
-//     .eq('user_id', user_id)
-//     .eq('provider', provider)
-//     .single()
-  
-//   if (userExistData) return true
-//   else return false
-// }
-
-export async function getUserInfo(user_id: string, provider: string) {
-
-  const { data, error } = await supabase
-    .from('users')
-    .select('*')
-    .eq('user_id', user_id)
-    .eq('provider', provider)
-    .single()
-  
-  return data
-}
-
-export async function getApplicationStats(user_id: string): Promise<UserStat> {
-
-  const { data, error } = await supabase
-    .rpc('get_application_stats', { p_user_id: user_id })
+  const { data, error } = await supabaseServer
+    .rpc('get_application_stats')
     .maybeSingle<UserStat>()
 
+  if (error) {
+    console.log('Server Error in fetching User Stat: ', error)
+    return { applied: 0, interview: 0, offer: 0, rejected: 0, total: 0 }
+  }
+
   if (data) return data
+  
   return { applied: 0, interview: 0, offer: 0, rejected: 0, total: 0 }
 }
 
-export async function getRecentApplicaiton(user_id: string): Promise<ApplicationInfo[]> {
+export async function getRecentApplicaiton(): Promise<ApplicationInfo[]> {
 
-  const { data, error } = await supabase
-    .rpc('get_recent_applications', { p_user_id: user_id })
+  const supabaseServer = await createSupabaseServerClient()
+
+  const { data, error } = await supabaseServer
+    .rpc('get_recent_applications')
   
   if (data) return data
-  console.log('Server error: Something went wrong in fetching applications')
+
+  console.log('Server Error in fetching User Recent Applications: ', error)
   return []
 }
 
-export async function getAllApplicationsByStatus(user_id: string) {
+export async function getAllApplicationsByStatus() {
 
+  const supabaseServer = await createSupabaseServerClient()
 
   const [ appliedResult, interviewResult, offerResult, rejectedResult, stats] = await Promise.all([
-    supabase.rpc('get_applied_applications', { p_user_id: user_id }),
-    supabase.rpc('get_interview_applications', { p_user_id: user_id }),
-    supabase.rpc('get_offer_applications', { p_user_id: user_id }),
-    supabase.rpc('get_rejected_applications', { p_user_id: user_id }),
-    getApplicationStats(user_id)
+    supabaseServer.rpc('get_applications_by_status', { p_status: 'applied' }),
+    supabaseServer.rpc('get_applications_by_status', { p_status: 'interview' }),
+    supabaseServer.rpc('get_applications_by_status', { p_status: 'offer' }),
+    supabaseServer.rpc('get_applications_by_status', { p_status: 'rejected' }),
+    getApplicationStats()
   ])
   
-  if (appliedResult.error) console.log(appliedResult.error)
-  if (interviewResult.error) console.log(interviewResult.error)
-  if (offerResult.error) console.log(offerResult.error)
-  if (rejectedResult.error) console.log(rejectedResult.error)
-  
-  
+  if (appliedResult.error || interviewResult.error || offerResult.error || rejectedResult.error) {
+    console.log('Server Error in fetching Application by Status: ', {
+      applied: appliedResult.error,
+      interview: interviewResult.error,
+      offer: offerResult.error,
+      rejected: rejectedResult.error
+    })
+
+    return {
+      applied: (appliedResult.data ?? []) as ApplicationInfo[],
+      interview: (interviewResult.data ?? []) as ApplicationInfo[],
+      offer: (offerResult.data ?? []) as ApplicationInfo[],
+      rejected: (rejectedResult.data ?? []) as ApplicationInfo[],
+      stats
+    }
+  }
+    
   return {
     applied: appliedResult.data as ApplicationInfo[],
     interview: interviewResult.data as ApplicationInfo[] ,
@@ -87,14 +70,14 @@ export async function getAllApplicationsByStatus(user_id: string) {
   }
 }
 
-export async function deleteApplication(userId: string, applicationId: string) {
+export async function deleteApplication(applicationId: string) {
 
-  const { data, error } = await supabase 
-    .from('applicatins')
+  const supabaseServer = await createSupabaseServerClient()
+
+  const { error } = await supabaseServer 
+    .from('applications')
     .delete()
     .eq('application_id', applicationId)
-    .eq('user_id', userId)
 
-  if (error) return error
-  return data
+  if (error) console.log('Server error in deleting application: ', error)
 }

@@ -4,7 +4,8 @@
 import { robotoCondensed } from "@/fonts/Fonts";
 import LinkButton from "@/components/buttons/LinkButton";
 import ButtonIcon from "@/components/buttons/ButtonIcon";
-import { signIn } from "next-auth/react"
+import { Provider } from "@supabase/supabase-js";
+import { supabaseClient } from "@/lib/supabase/client";
 
 export default function AuthPage() {
     return (
@@ -58,6 +59,18 @@ function AuthForm() {
 
 function CTASection() {
 
+    async function handleSignIn(provider: Provider) {
+        await supabaseClient.auth.signInWithOAuth({
+            provider,
+            options: {
+                redirectTo: 'http://localhost:3000/login/callback',
+                queryParams: {
+                    access_type: 'offline',
+                },
+            }
+        })
+    }
+
     return(
         <div className="flex flex-col items-center gap-y-5 w-full">
             <LinkButton label="Sign in" className="font-semibold py-2 text-white w-full rounded-lg bg-gradient-blue"/>
@@ -66,8 +79,8 @@ function CTASection() {
                 <span className="text-sm text-gray">or</span>
                 <div className="flex-1 h-px border border-darkgray"></div>
             </div>
-            <ButtonIcon label="Continue with Google" onClick={() => signIn("google", { callbackUrl: "/dashboard" })} className="font-semibild py-2 bg-darkgray border border-gray text-white w-full rounded-lg" icon={"/google.svg"}/>
-            <ButtonIcon label="Continue with GitHub" onClick={() => signIn("github", { callbackUrl: "/dashboard" })} className="font-semibild py-2 bg-darkgray border border-gray text-white w-full rounded-lg" icon={"/github.svg"}/>
+            <ButtonIcon label="Continue with Google" onClick={() => handleSignIn('google')} className="font-semibild py-2 bg-darkgray border border-gray text-white w-full rounded-lg" icon={"/google.svg"}/>
+            <ButtonIcon label="Continue with GitHub" onClick={() => handleSignIn('github')} className="font-semibild py-2 bg-darkgray border border-gray text-white w-full rounded-lg" icon={"/github.svg"}/>
         </div>
     )
 }

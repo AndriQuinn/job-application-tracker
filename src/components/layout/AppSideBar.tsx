@@ -7,19 +7,17 @@ import LinkButton from "../buttons/LinkButton";
 import { LayoutGrid, ChartBarBig, PencilLine, Settings } from "lucide-react";
 import { usePathname } from "next/navigation"
 import { robotoCondensed } from "@/fonts/Fonts";
-import { User } from "@/types";
 import Image from "next/image";
+import { ProfileBarProps } from "@/types";
 
-type ProfileBarPros = Pick<User, "name" | "email" | "avatar_url">
-
-export default function AppSideBar({name, email, avatar_url } : ProfileBarPros) {
+export default function AppSideBar({ profile } : { profile: ProfileBarProps }) {
     return(
         <aside className="flex flex-col justify-between px-5 py-10 bg-white col-span-1">
             <div className="flex flex-col items-between bg-white col-span-1 gap-y-16">
                 <Logo/>
                 <Menu/>
             </div>
-            <ProfileBar name={name} email={email} avatar_url={avatar_url}/>
+            <ProfileBar profile={profile}/>
         </aside>
     )
 }
@@ -52,15 +50,15 @@ function Menu() {
     )
 }
 
-function ProfileBar({name, email, avatar_url } : ProfileBarPros) {
+function ProfileBar({profile} : {profile: ProfileBarProps}) {
     return (
         <div className="flex flex-row p-2 border border-surface-border rounded-xl">
             <div className="flex flex-col justify-center me-2   ">
-                <Image src={avatar_url!} alt="profile picture" width={30} height={30}/>
+                <Image src={profile.avatar_url!} alt="profile picture" width={30} height={30}/>
             </div>
             <div className={`flex flex-col items-start justify-start ${robotoCondensed}`}>
-                <h2 className="text-md font-semibold"> {name}</h2>
-                <h3 className="text-xs text-gray"> {email}</h3>
+                <h2 className="text-md font-semibold"> {profile.name}</h2>
+                <h3 className="text-xs text-gray"> {profile.email}</h3>
             </div>
         </div>
     )

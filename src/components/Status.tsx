@@ -43,12 +43,7 @@ export function StatusContent({ status, company, position }: {status: StatusType
 
 export function StatusBadge({status} : {status: StatusType}) {
     return (
-        <>
-            <span className={`text-[10px] text-semibold py-[2px] px-[8px] rounded-full capitalize ${StatusIndicator[status].style}`}> {status} </span>
-            {/* {status === 'applied' && <span className="text-[10px] text-semibold bg-cyan py-[2px] px-[4px] rounded-full"> Applied </span>}
-            {status === 'interview' && <span className="text-[10px] text-semibold bg-yellow-stat py-[2px] px-[4px] rounded-full"> Interview </span>}
-            {status === 'offer' && <span className="text-[10px] text-semibold bg-cyan py-[2px] px-[4px] rounded-full"> Offer </span>}
-            {status === 'rejected' && <span className="text-[10px] text-semibold bg-cyan py-[2px] px-[4px] rounded-full"> Rejected </span>} */}
-        </>
+        <span className={`text-[10px] font-semibold py-[2px] px-[8px] rounded-full capitalize ${StatusIndicator[status].style}`}> {status} </span>
+        
     )
 }

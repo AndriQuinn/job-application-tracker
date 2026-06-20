@@ -5,11 +5,11 @@ import AppSideBar from "@/components/layout/AppSideBar";
 import { LucideIcon } from "lucide-react";
 import { Plus, Folder, Clock, Activity, Coffee } from "lucide-react";
 import { getApplicationStats, getRecentApplicaiton } from "@/lib/dal";
-import { auth } from "@/lib/auth";
 import { robotoCondensed } from "@/fonts/Fonts";
 import { StatusIndicatorComponent} from "@/components/Status";
 import { StatusContent } from "@/components/Status";
 import { UserStat, StatusType } from "@/types";
+import { createSupabaseServerClient } from '@/lib/supabase'
 
 type MetricCardProps = {
     icon?: LucideIcon | string
@@ -26,27 +26,24 @@ type DashBoardProps = {
 
 export default async function DashBoardPage() {
 
-    const DefaultUserStat: UserStat = {
-        applied: 0,
-        interview: 0,
-        offer: 0,
-        rejected: 0,
-        total: 0,
-    }
-
-    const session = await auth()
-    const userStat = await getApplicationStats(session?.user.providerAccountId)
+    const supabase = await createSupabaseServerClient()
+    const { data: { user }, error } = await supabase.auth.getUser()
+    const userStat = await getApplicationStats()
     
-
     return (
         <div className="grid grid-cols-6 bg-surface min-h-screen">
-            <AppSideBar  name={session!.user?.name} email={session!.user?.email} avatar_url={session!.user?.avatar_url}/>
-            <DashBoardContent name={session!.user?.name} userStat={userStat} userId={session!.user.providerAccountId}/>
+            <AppSideBar 
+                profile ={{
+                  name: user!.user_metadata.full_name,
+                  email: user!.email, 
+                  avatar_url: user!.user_metadata.avatar_url,  
+                }}/>
+            <DashBoardContent name={user!.user_metadata.full_name} userStat={userStat} userId={user!.id}/>
         </div>
     )
 }
 
-async function DashBoardContent({ name, userStat, userId} : DashBoardProps) {
+async function DashBoardContent({ name, userStat} : DashBoardProps) {
     
     return (
         <main className="flex flex-col col-span-5 px-8 py-12 gap-y-8">
@@ -59,7 +56,7 @@ async function DashBoardContent({ name, userStat, userId} : DashBoardProps) {
             </header>
             <MetricSection userStat={userStat}/>
             <div className="grid grid-cols-6 gap-x-5">
-                <RecentActivitiesSection userId={userId}/>
+                <RecentActivitiesSection/>
                 <PipelineSection userStat={userStat}/>
             </div>
         </main>
@@ -93,9 +90,9 @@ function MetricCard({ icon, label, value, report } : MetricCardProps) {
     )
 }
 
-async function RecentActivitiesSection({userId}: {userId: string}) {
+async function RecentActivitiesSection() {
 
-    const recentApplications = await getRecentApplicaiton(userId)
+    const recentApplications = await getRecentApplicaiton()
 
     return (
         <section className="flex flex-col col-span-4 bg-white border border-surface-border rounded-xl p-5">

@@ -16,6 +16,7 @@ export type UserStat = {
 }
 
 export type ApplicationInfo = {
+    application_id: string
     company: string
     position: string
     status: StatusType
@@ -23,3 +24,5 @@ export type ApplicationInfo = {
 }
 
 export type StatusType = "applied" | "interview" | "offer" | "rejected";
+
+export type ProfileBarProps = Pick<User, "name" | "email" | "avatar_url">

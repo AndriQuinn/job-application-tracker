@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import NextAuthSessionProvider from "@/components/provider/SessionProvider";
+import { ModalProvider } from "@/context/DataProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,9 +29,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-black">
-        <NextAuthSessionProvider>
+        <ModalProvider>
           {children}
-        </NextAuthSessionProvider>
+        </ModalProvider>
       </body>
     </html>
   );
