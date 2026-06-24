@@ -2,7 +2,7 @@
 "use client"
 
 import "@/app/globals.css"
-import { useModal } from "@/context/DataProvider"
+import { useModal } from "@/context/ModalContext"
 import { useEffect, useRef } from "react";
 
 type ContentProps = {

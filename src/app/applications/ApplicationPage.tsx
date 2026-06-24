@@ -15,7 +15,7 @@ import { deleteApplicationAction } from "@/lib/actions";
 import AppSideBar from "@/components/layout/AppSideBar";
 import { ProfileBarProps } from "@/types";
 import Modal from "@/components/Modal";
-import { useModal } from "@/context/DataProvider";
+import { useModal } from "@/context/ModalContext";
 import { useState } from "react";
 
 type ModalContentProps = {
@@ -85,7 +85,7 @@ function ApplicationSection({ modalSetup, applications } : {modalSetup: ModalSet
 
 function ApplicationPanel({modalSetup, status, applicationList} : {modalSetup: ModalSetupProps, status: StatusType, applicationList: ApplicationInfo[]}) {
     return (
-        <div className="flex flex-col justify-start items-center p-3 bg-surface2 rounded-xl gap-y-4">
+        <div className="flex flex-col justify-start items-center p-3 bg-surface2 rounded-xl gap-y-4 h-fit">
             <div className="flex flex-row justfy-self-start items-center gap-x-2 w-full">
                 <StatusIndicatorComponent status={status}/>
                 <h3 className="text-xs font-semibold uppercase text-left"> {status} </h3>

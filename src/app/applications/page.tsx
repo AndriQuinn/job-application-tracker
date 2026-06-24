@@ -11,15 +11,14 @@ export default async function Page() {
     const { applied, interview, offer, rejected, stats } = await getAllApplicationsByStatus()
 
     return (
-        <>
-            <ApplicationPage 
+        <ApplicationPage 
             profile={{
                 name: user!.user_metadata.full_name,
                 email: user!.email,
                 avatar_url: user!.user_metadata.avatar_url
             }}
+
             applications={{ applied, interview, offer, rejected, stats } as ApplictionSectionProps}  
         />
-        </>
     )
 }

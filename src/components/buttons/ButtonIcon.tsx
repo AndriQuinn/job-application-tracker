@@ -4,7 +4,7 @@ import { ButtonBase } from "@/types/ButtonBase"
 import ButtonContent from "./ButtonContent"
 
 type ButtonProps = ButtonBase & {
-  onClick: () => void
+  onClick: (...args: any[]) => void
 }
 
 export default function ButtonIcon( {label, icon: Icon, arialLabel, onClick, className, size, children } : ButtonProps) {
