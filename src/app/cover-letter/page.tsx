@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import { createSupabaseServerClient } from '@/lib/supabase'
+import { createSupabaseServerClient } from '@/lib/supabase/server'
 import CoverLetterPage from "./CoverLetterPage";
 
 export default async function Page() {
@@ -15,6 +15,5 @@ export default async function Page() {
                 avatar_url: user!.user_metadata.avatar_url
             }}
         />
-        
     )
 }

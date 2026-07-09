@@ -11,13 +11,13 @@ type ContentProps = {
 }
 
 type ModalProps = {
-    children: React.ReactNode
+    children?: React.ReactNode
 }
 
 export default function Modal({ children } : ModalProps) {
 
     const modalRef = useRef<HTMLDivElement>(null)
-    const { open, setOpen } = useModal();
+    const { open, setOpen, content } = useModal();
     const openClass = open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
     const handleToggleModal = () => setOpen(!open)
 
@@ -70,7 +70,8 @@ export default function Modal({ children } : ModalProps) {
 
     return (
         <div className={`flex flex-col justify-center items-center bg-white/10 backdrop-blur-xs border border-white/20 rounded-xl fixed z-50 inset-0 overflow-hidden transition-all ${openClass}`} tabIndex={-1} ref={modalRef}>
-            {children}
+            {content}
+            {/* {children} */}
         </div>
     )
 }

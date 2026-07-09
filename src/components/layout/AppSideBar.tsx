@@ -12,7 +12,7 @@ import { ProfileBarProps } from "@/types";
 
 export default function AppSideBar({ profile } : { profile: ProfileBarProps }) {
     return(
-        <aside className="flex flex-col justify-between px-5 py-10 bg-white col-span-1">
+        <aside className="flex flex-col justify-between px-5 py-10 bg-white col-span-1 max-h-screen">
             <div className="flex flex-col items-between bg-white col-span-1 gap-y-16">
                 <Logo/>
                 <Menu/>
@@ -44,7 +44,7 @@ function Menu() {
             </div>
             <div className="flex flex-col gap-y-3 items-start w-full">
                 <h2 className="text-gray text-xs uppercase mb-2"> Account </h2>
-                <LinkButton label="Settings" icon={Settings} className="px-2 text-gray text-xs py-1 justify-start w-full transition hover:bg-surface hover:text-black"/>
+                <LinkButton label="Settings" href="/settings" icon={Settings} className={`px-2 rounded-md py-1 text-xs justify-start w-full ${ pathName === "/settings" ? "bg-active-nav text-blue": "text-gray transition hover:bg-surface hover:text-black"}`}/>
             </div>
         </div>
     )

@@ -9,7 +9,7 @@ import { robotoCondensed } from "@/fonts/Fonts";
 import { StatusIndicatorComponent} from "@/components/Status";
 import { StatusContent } from "@/components/Status";
 import { UserStat, StatusType } from "@/types";
-import { createSupabaseServerClient } from '@/lib/supabase'
+import { createSupabaseServerClient } from '@/lib/supabase/server'
 
 type MetricCardProps = {
     icon?: LucideIcon | string
@@ -34,11 +34,11 @@ export default async function DashBoardPage() {
         <div className="grid grid-cols-6 bg-surface min-h-screen">
             <AppSideBar 
                 profile ={{
-                  name: user!.user_metadata.full_name,
+                  name: user!.user_metadata.full_name || user!.user_metadata.user_name,
                   email: user!.email, 
                   avatar_url: user!.user_metadata.avatar_url,  
                 }}/>
-            <DashBoardContent name={user!.user_metadata.full_name} userStat={userStat} userId={user!.id}/>
+            <DashBoardContent name={user!.user_metadata.full_name || user!.user_metadata.user_name} userStat={userStat} userId={user!.id}/>
         </div>
     )
 }

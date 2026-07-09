@@ -24,45 +24,20 @@ type ModalContentProps = {
     applicationName: string
 }
 
-type ModalSetupProps = {
-    setDeleteApplication: React.Dispatch<React.SetStateAction<string>>
-    setApplicationName: React.Dispatch<React.SetStateAction<string>>
-}
-
 export default function ApplicationPage({profile, applications} : {profile: ProfileBarProps, applications : ApplictionSectionProps}) {
-
-    const { open, setOpen } = useModal()
-    const [deleteApplication, setDeleteApplication] = useState<string>('')
-    const [applicationName, setApplicationName] = useState<string>('')
-
-    async function handleDelete() { 
-        await deleteApplicationAction(deleteApplication) 
-        setOpen(!open)
-    }
 
     return (
         <>
-            <Modal>
-                <PopUpDeleteModal
-                    onClose={() => setOpen(!open)}
-                    onConfirm={() => handleDelete()}
-                    applicationName={applicationName}
-                />
-            </Modal>
+            <Modal/>
             <div className="grid grid-cols-6 bg-surface min-h-screen">
                 <AppSideBar  profile={profile}/>
-                <ApplicationSection 
-                    modalSetup={{
-                        setDeleteApplication: setDeleteApplication,
-                        setApplicationName: setApplicationName
-                    }}
-                    applications={applications}/>
+                <ApplicationSection applications={applications}/>
             </div>   
         </>
     )
 }
 
-function ApplicationSection({ modalSetup, applications } : {modalSetup: ModalSetupProps, applications : ApplictionSectionProps}) {
+function ApplicationSection({ applications } : { applications : ApplictionSectionProps}) {
     
     return  (
         <main className="flex flex-col col-span-5 px-8 py-12 gap-y-8 h-screen overflow-y-auto">
@@ -74,16 +49,16 @@ function ApplicationSection({ modalSetup, applications } : {modalSetup: ModalSet
                 <LinkButton icon={Plus}label="Add application" className="px-4 py-2 text-white font-semibold rounded-lg bg-gradient-blue"/>
             </header>
             <div className="grid grid-cols-4 gap-x-5">
-                <ApplicationPanel status={'applied'} applicationList={applications.applied} modalSetup={modalSetup}/>
-                <ApplicationPanel status={'interview'} applicationList={applications.interview} modalSetup={modalSetup}/>
-                <ApplicationPanel status={'offer'} applicationList={applications.offer} modalSetup={modalSetup}/>
-                <ApplicationPanel status={'rejected'} applicationList={applications.rejected} modalSetup={modalSetup}/>
+                <ApplicationPanel status={'applied'} applicationList={applications.applied}/>
+                <ApplicationPanel status={'interview'} applicationList={applications.interview}/>
+                <ApplicationPanel status={'offer'} applicationList={applications.offer}/>
+                <ApplicationPanel status={'rejected'} applicationList={applications.rejected}/>
             </div>
         </main>
     )
 }
 
-function ApplicationPanel({modalSetup, status, applicationList} : {modalSetup: ModalSetupProps, status: StatusType, applicationList: ApplicationInfo[]}) {
+function ApplicationPanel({status, applicationList} : {status: StatusType, applicationList: ApplicationInfo[]}) {
     return (
         <div className="flex flex-col justify-start items-center p-3 bg-surface2 rounded-xl gap-y-4 h-fit">
             <div className="flex flex-row justfy-self-start items-center gap-x-2 w-full">
@@ -92,21 +67,25 @@ function ApplicationPanel({modalSetup, status, applicationList} : {modalSetup: M
                 <span className="bg-surface-border text-[12px] px-[10px] py-[1px] rounded-xl text-gray"> {applicationList.length}</span>
             </div>
             {(applicationList ?? []).map((application, index) => (
-                <ApplicationBox application={application} key={index} modalSetup={modalSetup}/>
+                <ApplicationBox application={application} key={index} />
             ))}
         </div>
     )
 }
 
-function ApplicationBox({modalSetup, application} : {modalSetup: ModalSetupProps, application: ApplicationInfo}) {
+function ApplicationBox({application} : {application: ApplicationInfo}) {
 
-    const {open, setOpen} = useModal()
+    const {open, setOpen, setContent} = useModal()
     const dateAdded = new Date(application.date_added).toString().split(' ')
+
+    async function deleteApplication() { 
+        await deleteApplicationAction(application.application_id) 
+        setOpen(false)
+    }
     
     function  handleDeleteApplication() {
-        modalSetup.setApplicationName(`${application.company} - ${application.position}`)
-        modalSetup.setDeleteApplication(application.application_id)
-        setOpen(!open)
+        setContent(<PopUpDeleteModal onClose={() => setOpen(false)} onConfirm={deleteApplication} applicationName={`${application.company} - ${application.position}`}/>)
+        setOpen(true)
     }
 
     return (

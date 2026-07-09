@@ -1,5 +1,5 @@
 import { UserStat, ApplicationInfo } from "@/types"
-import { createSupabaseServerClient } from "../supabase"
+import { createSupabaseServerClient } from "../supabase/server"
 
 export async function getApplicationStats(): Promise<UserStat> {
 

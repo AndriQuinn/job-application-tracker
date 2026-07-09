@@ -1,6 +1,6 @@
 import "@/app/globals.css";
 import { getAllApplicationsByStatus } from "@/lib/dal";
-import { createSupabaseServerClient } from "@/lib/supabase";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import ApplicationPage from "./ApplicationPage";
 import { ApplictionSectionProps } from "./ApplicationProps";
 

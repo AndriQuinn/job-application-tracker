@@ -24,7 +24,7 @@ export default function CoverLetterPage({profile} : {profile: ProfileBarProps}) 
 
 function CoverLetterContent({fullName}: {fullName: string}) {
     return (
-        <main className="flex flex-col col-span-5 px-8 py-12 gap-y-8">
+        <main className="flex flex-col col-span-5 px-8 py-12 gap-y-8 h-screen overflow-y-auto">
             <header className="flex flex-col gap-y-1">
                 <h1 className={`text-black text-3xl font-semibold  ${robotoCondensed}`}> Cover Letter </h1>
                 <h2 className="text-gray text-md"> Generate a tailored cover letter with AI  </h2>

@@ -1,6 +1,9 @@
 // lib/supabase/server.ts
+
 import 'server-only'
+
 import { createServerClient } from '@supabase/ssr'
+import { createClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 
 export async function createSupabaseServerClient() {
@@ -17,6 +20,20 @@ export async function createSupabaseServerClient() {
             cookieStore.set(name, value, options)
           )
         }
+      }
+    }
+  )
+}
+
+export function createSupabaseServerAdminClient() {
+
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false
       }
     }
   )
