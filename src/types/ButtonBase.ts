@@ -8,4 +8,5 @@ export type ButtonBase = {
     children?: React.ReactNode
     size?: number
     alt?: string
+    type?: "button" | "submit" | "reset" | undefined
 }

@@ -41,9 +41,8 @@ export function StatusContent({ status, company, position }: {status: StatusType
     )
 }
 
-export function StatusBadge({status} : {status: StatusType}) {
+export function StatusBadge({status, active = true, className = "text-[10px] font-semibold py-[2px] px-[8px] rounded-full capitalize"} : {status: StatusType, active?: boolean, className?: string}) {
     return (
-        <span className={`text-[10px] font-semibold py-[2px] px-[8px] rounded-full capitalize ${StatusIndicator[status].style}`}> {status} </span>
-        
+        <span className={`${className} ${active ? StatusIndicator[status].style : "bg-surface border border-surface-border"}`}> {status} </span>
     )
 }

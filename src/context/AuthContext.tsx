@@ -3,27 +3,28 @@
 
 import { createContext, useState, useEffect, useContext } from "react"
 import { createSupabaseClient } from "@/lib/supabase/client"
-import { User } from "@supabase/supabase-js"
+import { ProfileBarProps } from "@/types"
+import { normalizeProfileInfo } from "@/lib/helper/normalize"
 
 type AuthContextType = {
-    user: User | null,
-    setUser:  (user: User | null) => void
+    user: ProfileBarProps | undefined,
+    setUser:  (user: ProfileBarProps | undefined) => void
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
 
 export function AuthProvider({ children }: {children: React.ReactNode}) {
 
-    const [user, setUser] = useState<User | null>(null)
+    const [user, setUser] = useState<ProfileBarProps | undefined>(undefined)
 
     useEffect(() => {
         const supabase = createSupabaseClient()
 
         const { data: { subscription } } = supabase.auth.onAuthStateChange(
             (event, session) => {
-                console.log('Triggered: ',event)
-                console.log('Session: ',session?.user.user_metadata)
-                setUser(session?.user ?? null)
+                console.log('Event: ', event)
+                console.log('Session: ', session)
+                setUser(normalizeProfileInfo(session?.user))
             }
         )
 

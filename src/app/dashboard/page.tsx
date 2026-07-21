@@ -32,13 +32,8 @@ export default async function DashBoardPage() {
     
     return (
         <div className="grid grid-cols-6 bg-surface min-h-screen">
-            <AppSideBar 
-                profile ={{
-                  name: user!.user_metadata.full_name || user!.user_metadata.user_name,
-                  email: user!.email, 
-                  avatar_url: user!.user_metadata.avatar_url,  
-                }}/>
-            <DashBoardContent name={user!.user_metadata.full_name || user!.user_metadata.user_name} userStat={userStat} userId={user!.id}/>
+            <AppSideBar/>
+            <DashBoardContent name={(user!.user_metadata.full_name || user!.user_metadata.user_name) ?? "John Doe"} userStat={userStat} userId={user!.id}/>
         </div>
     )
 }
@@ -52,7 +47,7 @@ async function DashBoardContent({ name, userStat} : DashBoardProps) {
                     <h1 className={`text-black text-3xl font-semibold  ${robotoCondensed}`}> Dashboard</h1>
                     <h2 className="text-gray text-md"> Welcome back, <span className="capitalize"> {name} </span> </h2>
                 </div>
-                <LinkButton icon={Plus}label="Add application" className="px-4 py-2 text-white font-semibold rounded-lg bg-gradient-blue"/>
+                <LinkButton href={"/add-application"} icon={Plus} label="Add application" className="px-4 py-2 text-white font-semibold rounded-lg bg-gradient-blue"/>
             </header>
             <MetricSection userStat={userStat}/>
             <div className="grid grid-cols-6 gap-x-5">
@@ -98,7 +93,7 @@ async function RecentActivitiesSection() {
         <section className="flex flex-col col-span-4 bg-white border border-surface-border rounded-xl p-5">
             <header className="flex flex-row justify-between mb-4">
                 <h2 className={`font-semibold ${robotoCondensed}`}> Recent acitivity </h2>
-                <LinkButton label="View all" className="text-blue"/>
+                <LinkButton label="View all" className="text-blue" href="/applications"/>
                 
             </header>
             <div>

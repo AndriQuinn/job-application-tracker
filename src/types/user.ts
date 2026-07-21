@@ -25,4 +25,4 @@ export type ApplicationInfo = {
 
 export type StatusType = "applied" | "interview" | "offer" | "rejected";
 
-export type ProfileBarProps = Pick<User, "name" | "email" | "avatar_url">
+export type ProfileBarProps = Partial<Pick<User, "name" | "email" | "avatar_url">>

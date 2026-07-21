@@ -4,20 +4,21 @@
 
 import "@/app/globals.css";
 import LinkButton from "../buttons/LinkButton";
-import { LayoutGrid, ChartBarBig, PencilLine, Settings } from "lucide-react";
+import { LayoutGrid, ChartBarBig, PencilLine, Settings, BadgeQuestionMark } from "lucide-react";
 import { usePathname } from "next/navigation"
 import { robotoCondensed } from "@/fonts/Fonts";
 import Image from "next/image";
-import { ProfileBarProps } from "@/types";
+import { useUser } from "@/context/AuthContext";
+import IconComponent from "../IconComponent.";
 
-export default function AppSideBar({ profile } : { profile: ProfileBarProps }) {
+export default function AppSideBar() {
     return(
         <aside className="flex flex-col justify-between px-5 py-10 bg-white col-span-1 max-h-screen">
             <div className="flex flex-col items-between bg-white col-span-1 gap-y-16">
                 <Logo/>
                 <Menu/>
             </div>
-            <ProfileBar profile={profile}/>
+            <ProfileBar/>
         </aside>
     )
 }
@@ -50,16 +51,34 @@ function Menu() {
     )
 }
 
-function ProfileBar({profile} : {profile: ProfileBarProps}) {
+function ProfileBar() {
+
+    const { user } = useUser()
+
     return (
-        <div className="flex flex-row p-2 border border-surface-border rounded-xl">
-            <div className="flex flex-col justify-center me-2   ">
-                <Image src={profile.avatar_url!} alt="profile picture" width={30} height={30}/>
+        user ? 
+            <div className="flex flex-row p-2 border border-surface-border rounded-xl">
+                <div className="flex flex-col justify-center me-2   ">
+                    {user?.avatar_url ?
+                        <Image src={user!.avatar_url!} className="rounded-full" alt="profile picture" width={30} height={30}/>
+                        :
+                        <IconComponent icon={BadgeQuestionMark} size={30}/>
+                    }
+                </div>
+                <div className={`flex flex-col items-start justify-start ${robotoCondensed}`}>
+                    <h2 className="text-md font-semibold"> {user!.name}</h2>
+                    <h3 className="text-xs text-gray"> {user!.email}</h3>
+                </div>
             </div>
-            <div className={`flex flex-col items-start justify-start ${robotoCondensed}`}>
-                <h2 className="text-md font-semibold"> {profile.name}</h2>
-                <h3 className="text-xs text-gray"> {profile.email}</h3>
-            </div>
+            :
+            <SimpleSkeletonLoader/>
+    )
+}
+
+function SimpleSkeletonLoader(){
+    return (
+        <div className="flex flex-row rounded-xl animate-pulse">
+            <div className="h-10 bg-gray-200 rounded w-full"></div>
         </div>
     )
 }

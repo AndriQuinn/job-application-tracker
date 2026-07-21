@@ -13,10 +13,8 @@ import { ApplictionSectionProps } from "./ApplicationProps";
 import ButtonIcon from "@/components/buttons/ButtonIcon";
 import { deleteApplicationAction } from "@/lib/actions";
 import AppSideBar from "@/components/layout/AppSideBar";
-import { ProfileBarProps } from "@/types";
 import Modal from "@/components/Modal";
 import { useModal } from "@/context/ModalContext";
-import { useState } from "react";
 
 type ModalContentProps = {
     onClose: () => void
@@ -24,13 +22,13 @@ type ModalContentProps = {
     applicationName: string
 }
 
-export default function ApplicationPage({profile, applications} : {profile: ProfileBarProps, applications : ApplictionSectionProps}) {
+export default function ApplicationPage({applications} : {applications : ApplictionSectionProps}) {
 
     return (
         <>
             <Modal/>
             <div className="grid grid-cols-6 bg-surface min-h-screen">
-                <AppSideBar  profile={profile}/>
+                <AppSideBar/>
                 <ApplicationSection applications={applications}/>
             </div>   
         </>
@@ -46,7 +44,7 @@ function ApplicationSection({ applications } : { applications : ApplictionSectio
                     <h1 className={`text-black text-3xl font-semibold  ${robotoCondensed}`}> Applications</h1> 
                     <h2 className="text-gray text-md"> {`${applications.stats.total} total · ${applications.stats.interview} interviews · ${applications.stats.offer} offer`} </h2>
                 </div>
-                <LinkButton icon={Plus}label="Add application" className="px-4 py-2 text-white font-semibold rounded-lg bg-gradient-blue"/>
+                <LinkButton href={"/add-application"} icon={Plus} label="Add application" className="px-4 py-2 text-white font-semibold rounded-lg bg-gradient-blue"/>
             </header>
             <div className="grid grid-cols-4 gap-x-5">
                 <ApplicationPanel status={'applied'} applicationList={applications.applied}/>
