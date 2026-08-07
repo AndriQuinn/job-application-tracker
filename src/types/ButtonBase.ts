@@ -9,4 +9,5 @@ export type ButtonBase = {
     size?: number
     alt?: string
     type?: "button" | "submit" | "reset" | undefined
+    disabled?: boolean
 }

@@ -1,4 +1,4 @@
-import { successResponse, errorResponse } from "@/utils/response"
+import { successResponse, errorResponse } from "@/lib/utils/response"
 
 export async function POST(req: Request) {
 

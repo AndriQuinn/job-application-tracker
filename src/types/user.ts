@@ -1,3 +1,5 @@
+import { Database } from "./supabase"
+
 export type User = {
     user_id: string | null | undefined
     name: string | null | undefined
@@ -15,14 +17,10 @@ export type UserStat = {
     total: number
 }
 
-export type ApplicationInfo = {
-    application_id: string
-    company: string
-    position: string
-    status: StatusType
-    date_added: string
-}
+export type ApplicationBoxInfo = Pick<Application, "application_id" | "company" | "position" | "status" | "date_added">
 
 export type StatusType = "applied" | "interview" | "offer" | "rejected";
 
 export type ProfileBarProps = Partial<Pick<User, "name" | "email" | "avatar_url">>
+
+export type Application = Database['public']['Tables']['applications']['Row']

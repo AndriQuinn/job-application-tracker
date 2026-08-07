@@ -1,21 +1,24 @@
+import { Application } from "@/types"
+
 export const defaultValues: ApplicationFormType = {
     jobInformationForm: {
-        companyName: "",
-        role: "",
-        jobURL: "",
+        company: "",
+        position: "",
+        job_url: "",
         location: "",   
-        salaryRange: "",
-        employmentType: "Full-Time",
+        salary_range: "",
+        employment_type: "Full-Time",
     },
     applicationStatusForm: {
         status: "applied",
-        dateApplied: null,
-        followUpDate: null,
+        date_applied: null,
+        followup_date: null,
     },
     recruiterContactForm: {
-        name: "",
-        email: "",
-        source: "LinkedIn",
+        recruit_name: "",
+        recruit_email: "",
+        job_source: "LinkedIn",
+        referral: ""
     },
     notes: "",
 }
@@ -27,24 +30,8 @@ export type ApplicationFormType = {
     notes: string
 }
 
-export type JobInformationForm = {
-    companyName: string
-    role: string
-    jobURL: string
-    location: string
-    salaryRange: string
-    employmentType: "Full-Time" | "Part-Time" | "Contract" | "Freelance" | "Internship" 
-}
+export type JobInformationForm = Pick<Application, "company" | "position" | "job_url" | "location" | "salary_range" | "employment_type">
 
-export type ApplicationStatusForm = {
-    status: "applied" | "interview" | "offer" | "rejected" 
-    dateApplied: string | null
-    followUpDate: string | null
-}
+export type ApplicationStatusForm = Pick<Application, "status" | "date_applied" | "followup_date">
 
-export type RecruiterContactForm = {
-    name: string
-    email: string
-    source: "LinkedIn" | "Company website" | "Referral"| "Job board" | "Github Jobs"|  "Other"
-}
-
+export type RecruiterContactForm = Pick<Application, "recruit_name" | "recruit_email" | "referral" |"job_source">

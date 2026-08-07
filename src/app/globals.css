@@ -6,6 +6,15 @@
   --active-nav: linear-gradient(135deg,rgba(93,224,230,.1), rgba(0,74,173,.1));
 }
 
+* {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE */
+}
+
+*::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
 @theme inline {
   --color-lightgray: #161b22;
   --color-darkgray: #21262d;

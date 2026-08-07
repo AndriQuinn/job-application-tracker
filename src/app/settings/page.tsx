@@ -54,6 +54,8 @@ function SettingsSection() {
     )
 }
 
+// ========== Page Sections ==========
+
 function ProfileSettings() {
 
     const { user } = useUser()
@@ -62,6 +64,17 @@ function ProfileSettings() {
     console.log('Context User: ',user)
 
     const [username, setUserName] = useState(user!.name ?? '')
+
+    async function updateUsermame(username: string) {
+        const supabase =  createSupabaseClient()
+
+        const { data, error } = await supabase.auth.updateUser({
+            data: { full_name: username }
+        })
+
+        if (error) console.log('Error in updating username', error)
+    }
+
 
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
         setUserName(e.target.value)
@@ -220,6 +233,8 @@ function DangerZoneSettings() {
     )
 }
 
+// ========== Page Components ==========
+
 function SimpleSkeletonLoader(){
     return (
         <div className="animate-pulse flex flex-col col-span-5 px-8 py-12 gap-y-8 h-screen overflow-y-auto">
@@ -249,12 +264,3 @@ function PopUpDeleteModal({onClose, onConfirm, label, body} : ModalContentProps)
     )
 }
 
-async function updateUsermame(username: string) {
-    const supabase =  createSupabaseClient()
-
-    const { data, error } = await supabase.auth.updateUser({
-        data: { full_name: username }
-    })
-
-    if (error) console.log('Error in updating username', error)
-}

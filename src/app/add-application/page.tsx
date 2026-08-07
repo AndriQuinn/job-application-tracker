@@ -5,25 +5,13 @@ import "@/app/globals.css";
 import { AppSideBar } from "@/components/layout";
 import { robotoCondensed } from "@/fonts/Fonts";
 import ButtonIcon from "@/components/buttons/ButtonIcon";
-import { useState} from "react";
 import { addNewApplication } from "@/lib/actions";
-import { ChevronDown } from "lucide-react";
-import IconComponent from "@/components/IconComponent.";
 import { useForm, FormProvider, useFormContext, Controller } from "react-hook-form"
 import { ApplicationFormType, defaultValues } from "./type"
-import { forwardRef } from "react"
 import { useRouter } from "next/navigation"
 import { StatusBadge, StatusIndicatorComponent } from "@/components/Status";
-
-type InputProps = React.InputHTMLAttributes<HTMLInputElement> & { label: string }
-
-type ComboBoxProps = {
-    options: string[]
-    value: string
-    className?: string
-    label: string
-    onChange: (option: string) => void
-}
+import { ComboBox } from "@/components/ComboBox";
+import { InputComponent } from "@/components/InputComponent";
 
 export default function AddApplicationPage() {
 
@@ -71,6 +59,8 @@ function AddApplicationSection() {
     )
 }
 
+// ========== Page Sections ==========
+
 function JobInformationSection() {
 
     const { register, control } = useFormContext<ApplicationFormType>()
@@ -83,13 +73,13 @@ function JobInformationSection() {
             </header>
             <div className="bg-surface-border h-[1px] w-full"></div>
             <div className="grid grid-cols-2 gap-4 py-4 px-5">
-                <InputComponent label="Company name" placeholder="eg.Stripe, Vercel, Linear" required {...register("jobInformationForm.companyName")}/>
-                <InputComponent label="Role / Job title" placeholder="eg.Senior Frontend Engineer" required {...register("jobInformationForm.role")}/>
-                <InputComponent label="Job posting URL" placeholder="https://jobs.company.com/..." {...register("jobInformationForm.jobURL")}/>
-                <InputComponent label="Location" placeholder="eg.Remote, Manila, New York" {...register("jobInformationForm.location")}/>
-                <InputComponent label="Salary range" placeholder="eg.$120-$150k" {...register("jobInformationForm.salaryRange")}/>
+                <InputComponent label="Company name" placeholder="eg.Stripe, Vercel, Linear" required className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("jobInformationForm.company")}/>
+                <InputComponent label="Role / Job title" placeholder="eg.Senior Frontend Engineer" required className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("jobInformationForm.position")}/>
+                <InputComponent label="Job posting URL" placeholder="https://jobs.company.com/..." className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("jobInformationForm.job_url")}/>
+                <InputComponent label="Location" placeholder="eg.Remote, Manila, New York" className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("jobInformationForm.location")}/>
+                <InputComponent label="Salary range" placeholder="eg.$120-$150k" className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("jobInformationForm.salary_range")}/>
                 <Controller
-                    name="jobInformationForm.employmentType"
+                    name="jobInformationForm.employment_type"
                     control={control}
                     render={({ field }) => (
                         <ComboBox
@@ -107,7 +97,7 @@ function JobInformationSection() {
 
 function ApplicationStatusSection() {
 
-    const { register, control, getValues } = useFormContext<ApplicationFormType>()
+    const { register, control } = useFormContext<ApplicationFormType>()
 
     return (
         <section className="flex flex-col bg-white w-[50vw] rounded-xl border border-surface-border">
@@ -139,8 +129,8 @@ function ApplicationStatusSection() {
                     )}
                 />
                 <div className="grid grid-cols-2 gap-4 my-4">
-                    <InputComponent label={'Date applied'} type="date" {...register("applicationStatusForm.dateApplied")}/>
-                    <InputComponent label={'Follow-up date'} type="date" {...register("applicationStatusForm.followUpDate")}/>
+                    <InputComponent label={'Date applied'} type="date" className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("applicationStatusForm.date_applied")}/>
+                    <InputComponent label={'Follow-up date'} type="date" className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("applicationStatusForm.followup_date")}/>
                 </div>
             </div>
 
@@ -161,10 +151,10 @@ function ContactNRecruiterSection() {
             <div className="bg-surface-border h-[1px] w-full"></div>
             <div className="grid grid-cols-2 gap-4 py-4 px-5">
                 
-                <InputComponent label={'Recruiter / Contact name'} placeholder="eg.Jane Doe" {...register("recruiterContactForm.name")}/>
-                <InputComponent label={'Contact email'} placeholder="recruiter@gmail.com" {...register("recruiterContactForm.email")}/>
+                <InputComponent label={'Recruiter / Contact name'} placeholder="eg.Jane Doe" className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("recruiterContactForm.recruit_name")}/>
+                <InputComponent label={'Contact email'} placeholder="recruiter@gmail.com" className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("recruiterContactForm.recruit_email")}/>
                 <Controller
-                    name="recruiterContactForm.source"
+                    name="recruiterContactForm.job_source"
                     control={control}
                     render={({ field }) => (
                         <ComboBox
@@ -176,7 +166,7 @@ function ContactNRecruiterSection() {
                         />
                     )}
                 />
-                <InputComponent label={'Referral name'} placeholder="Who reffered you? (optional)" {...register("recruiterContactForm.name")}/>
+                <InputComponent label={'Referral name'} placeholder="Who reffered you? (optional)" className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("recruiterContactForm.referral")}/>
             </div>
 
         </section>
@@ -194,47 +184,9 @@ function NotesSection() {
             </header>
             <div className="bg-surface-border h-[1px] w-full"></div>
             <div className="py-4 px-5">
-                <InputComponent label={'Addtional notes'} placeholder="Interview notes, things to research, what excites you about this role..." {...register("notes")}/>
+                <InputComponent label={'Addtional notes'} placeholder="Interview notes, things to research, what excites you about this role..." className="bg-surface rounded-lg border border-surface-border px-4 py-2" {...register("notes")}/>
             </div>
 
         </section>
-    )
-}
-
-const InputComponent = forwardRef<HTMLInputElement, InputProps>(
-    ({ label, type="text", placeholder, required, ...rest }, ref) => (
-         <div className="flex flex-col self-start gap-y-2">
-                <label className="text-sm"> {label} </label>
-                <input ref={ref} type={type} placeholder={placeholder} required={required} {...rest} className="text-sm px-4 py-2 bg-surface rounded-lg border border-surface-border"/>
-         </div>
-    )
-)
-
-function ComboBox({options, value, className, onChange, label}: ComboBoxProps) {
-
-    const [open, setOpen] = useState(false)
-
-    function handleOnChange(newValue: string) {
-        onChange(newValue)
-        setOpen(false)
-    }
-
-    return (
-        <div className="relative flex flex-col self-start gap-y-2">
-            <label className="text-sm"> {label} </label>
-            <button onClick={() => setOpen(!open)} type="button" className={`flex justify-between items-center text-sm px-4 py-2 bg-surface rounded-lg border border-surface-border cursor-pointer ${className}`}>                
-                {value}
-                <IconComponent icon={ChevronDown} size={14} className={ `transition ${open ? "rotate-180" : "rotate-0"}`}/>
-            </button>
-            {open && 
-                <div className="absolute top-full mt-1 flex flex-col w-full z-10 border">
-                    {options.map((opt,index) => (
-                        <button onClick={() => handleOnChange(opt)} type="button" className={`flex justify-between p-2 text-sm items-center cursor-pointer bg-surface`} key={index}>
-                                {opt}
-                        </button>
-                    ))}
-                </div>               
-            }
-        </div>
     )
 }

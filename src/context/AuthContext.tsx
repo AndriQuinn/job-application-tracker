@@ -1,10 +1,10 @@
 
 'use client'
 
-import { createContext, useState, useEffect, useContext } from "react"
+import { createContext, useState, useEffect, useContext, use } from "react"
 import { createSupabaseClient } from "@/lib/supabase/client"
 import { ProfileBarProps } from "@/types"
-import { normalizeProfileInfo } from "@/lib/helper/normalize"
+import { normalizeProfileInfo } from "@/lib/utils/helper"
 
 type AuthContextType = {
     user: ProfileBarProps | undefined,

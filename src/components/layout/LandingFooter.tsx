@@ -1,12 +1,11 @@
 import "@/app/globals.css";
-import TextBox from "@/components/TextBox";
 
 export default function LandingFooter() {
     return (
         <footer className="flex flex-col bg-dark-black justify-between items-center gap-y-5 p-5 border-top-color-gray md:flex-row md:px-16 md:py-8 md:gap-y-0">
             <Logo/>
             <Pages/>
-                <TextBox text={"MIT Licensed"} className="text-xs text-gray transition hover:text-white"/>
+            <p className="text-xs text-gray transition hover:text-white"> MIT Licensed</p>
         </footer>
     )
 }

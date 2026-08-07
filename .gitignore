@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# supabase local CLI state
+supabase/.temp/
+
 # next.js
 /.next/
 /out/
