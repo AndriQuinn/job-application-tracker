@@ -6,26 +6,18 @@ import { robotoCondensed } from "@/fonts/Fonts";
 import LinkButton from "@/components/buttons/LinkButton";
 import { Plus } from "lucide-react";
 import { StatusBadge, StatusIndicatorComponent } from "@/components/Status";
-import { ApplicationBoxInfo, StatusType, UserStat } from "@/types";
+import { ApplicationBoxInfo, StatusType, ApplicationsByStatus } from "@/types";
 import { Calendar, Trash2 } from "lucide-react";
 import IconComponent from "@/components/IconComponent.";
 import ButtonIcon from "@/components/buttons/ButtonIcon";
-import { deleteApplicationAction } from "@/lib/actions";
+import { deleteApplication } from "@/lib/actions";
 import AppSideBar from "@/components/layout/AppSideBar";
 import Modal from "@/components/Modal";
 import { useModal } from "@/context/ModalContext";
 import { formatDateDisplay } from "@/lib/utils/formatDate";
 import { PopUpDeleteModal } from "@/components/PopUpDeleteModal";
 
-export type ApplictionSectionProps = {
-    applied: ApplicationBoxInfo[] 
-    interview: ApplicationBoxInfo[]  
-    offer: ApplicationBoxInfo[]  
-    rejected: ApplicationBoxInfo[]  
-    stats: UserStat, 
-}
-
-export default function ApplicationPage({applications} : {applications : ApplictionSectionProps}) {
+export default function ApplicationPage({applications} : {applications : ApplicationsByStatus}) {
 
     return (
         <>
@@ -38,7 +30,9 @@ export default function ApplicationPage({applications} : {applications : Applict
     )
 }
 
-function ApplicationSection({ applications } : { applications : ApplictionSectionProps}) {
+function ApplicationSection({ applications } : { applications : ApplicationsByStatus}) {
+
+    const total = applications.applied.length + applications.interview.length + applications.offer.length + applications.rejected.length;
     
     return  (
         <main className="flex flex-col col-span-5 px-8 py-12 gap-y-8 h-screen overflow-y-auto">
@@ -46,7 +40,7 @@ function ApplicationSection({ applications } : { applications : ApplictionSectio
             <header className="flex flex-row justify-between items-center">
                 <div className="flex flex-col gap-y-1">
                     <h1 className={`text-black text-2xl font-semibold  ${robotoCondensed}`}> Applications</h1> 
-                    <h2 className="text-gray text-sm"> {`${applications.stats.total} total · ${applications.stats.interview} interviews · ${applications.stats.offer} offer`} </h2>
+                    <h2 className="text-gray text-sm"> {`${total} total · ${applications.interview.length} interviews · ${applications.offer.length} offer`} </h2>
                 </div>
                 <LinkButton href={"/add-application"} icon={Plus} label="Add application" className="px-4 py-2 text-white font-semibold rounded-lg bg-gradient-blue"/>
             </header>
@@ -86,13 +80,13 @@ function ApplicationBox({application} : {application: ApplicationBoxInfo}) {
 
     const { setOpen, setContent } = useModal()
 
-    async function deleteApplication() { 
-        await deleteApplicationAction(application.application_id) 
+    async function deleteApplicationTrigger() { 
+        await deleteApplication(application.application_id) 
         setOpen(false)
     }
     
     function  handleDeleteApplication() {
-        setContent(<PopUpDeleteModal onClose={() => setOpen(false)} onConfirm={deleteApplication} applicationName={`${application.company} - ${application.position}`}/>)
+        setContent(<PopUpDeleteModal onClose={() => setOpen(false)} onConfirm={deleteApplicationTrigger} applicationName={`${application.company} - ${application.position}`}/>)
         setOpen(true)
     }
 

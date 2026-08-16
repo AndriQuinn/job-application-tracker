@@ -4,9 +4,9 @@
 import { AppSideBar } from "@/components/layout";
 import LinkButton from "@/components/buttons/LinkButton";
 import { robotoCondensed } from "@/fonts/Fonts";
-import { PencilLine, Check, Zap, Trash2, MoveLeft } from "lucide-react";
+import { PencilLine, Check, Zap, MoveLeft } from "lucide-react";
 import { StatusBadge } from "@/components/Status";
-import { deleteApplicationAction } from "@/lib/actions";
+import { deleteApplication } from "@/lib/actions";
 import { useRouter } from "next/navigation"
 import Modal from "@/components/Modal";
 import { useModal } from "@/context/ModalContext";
@@ -18,6 +18,7 @@ import { Application } from "@/types";
 import { formatDateStamp } from "@/lib/utils/formatDate";
 import { getInitials } from "@/lib/utils/formatString";
 import { PopUpDeleteModal } from "@/components/PopUpDeleteModal";
+import { useState } from "react";
 
 export type DetailItem = {
     label: string | null | undefined, 
@@ -38,6 +39,8 @@ export function ApplicationInfo({application} : {application: Application}) {
 }
 
 function ApplicationInfoSection({application} : {application: Application}) {
+
+    const [idempotencyKey] = useState(() => crypto.randomUUID())
 
     const dateAdded = new Date(application!.date_added as string).toString().split(' ')
 
@@ -60,9 +63,10 @@ function ApplicationInfoSection({application} : {application: Application}) {
         }
     })
 
-    const { formState: { dirtyFields }} = methods
+    const { formState: { dirtyFields, isSubmitting } } = methods
+    const router = useRouter()
 
-    const onSubmit = (formData: Application) => {
+    async function onSubmit(formData: Application)  {
 
         // only pick dirty fields
         const changes = Object.keys(dirtyFields).reduce((acc, key) => {
@@ -70,10 +74,14 @@ function ApplicationInfoSection({application} : {application: Application}) {
             acc[typedKey] = formData[typedKey] as any
             return acc
         }, {} as Partial<Application>)
-
-        console.log('only changed fields:', changes) // Remove this later
         
-        updateApplication(application!.application_id, changes)
+        const result = await updateApplication(idempotencyKey,application!.application_id, changes)
+        if (!result.success) {
+            console.log("TOAST ERROR")
+            return
+        }
+
+        if (result.type !== "DUPLICATE_REQUEST") router.replace("/applications")
     }
 
     return (
@@ -90,7 +98,7 @@ function ApplicationInfoSection({application} : {application: Application}) {
                 </div>
                 <div className="flex flex-row gap-x-2">
                     <LinkButton href={"/cover-letter"} icon={PencilLine} label="Generate cover letter" className="px-4 py-2 flex flex-col bg-white rounded-lg border border-surface-border"/>
-                    <ButtonIcon onClick={methods.handleSubmit(onSubmit)} disabled={!methods.formState.isDirty} icon={Check} label="Save changes" className={`px-4 py-2 transition ${Object.keys(dirtyFields).length > 0 ? "text-white font-semibold rounded-lg bg-gradient-blue" : "bg-gray/10 border border-gray/20 text-gray"}`}/>
+                    <ButtonIcon onClick={methods.handleSubmit(onSubmit)} disabled={!methods.formState.isDirty || isSubmitting} icon={Check} label="Save changes" className={`px-4 py-2 transition ${Object.keys(dirtyFields).length > 0 ? "text-white font-semibold rounded-lg bg-gradient-blue" : "bg-gray/10 border border-gray/20 text-gray"}`}/>
                 </div>
             </header>
 
@@ -231,14 +239,14 @@ function RemoveApplicationSection({applicationId, company, position}: {applicati
     const router = useRouter()
     const { setOpen, setContent } = useModal()
 
-    async function deleteApplication() {
-        deleteApplicationAction(applicationId)
+    async function deleteApplicationTrigger() {
+        await deleteApplication(applicationId)
         router.push('/applications')
         setOpen(false)
     }
 
     function  handleDeleteApplication() {
-        setContent(<PopUpDeleteModal onClose={() => setOpen(false)} onConfirm={deleteApplication} applicationName={`${company} - ${position}`}/>)
+        setContent(<PopUpDeleteModal onClose={() => setOpen(false)} onConfirm={deleteApplicationTrigger} applicationName={`${company} - ${position}`}/>)
         setOpen(true)
     }
 

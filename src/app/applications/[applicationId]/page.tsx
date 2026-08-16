@@ -1,5 +1,5 @@
 
-import { getApplicationInfo } from "@/lib/actions"
+import { getApplicationInfo } from "@/lib/dal"
 import { ApplicationInfo } from "./ApplicationInfo"
 import { Application } from "@/types"
 

@@ -3,4 +3,5 @@ export type ApiResponse<T = string> = {
     status: number
     content: T 
     message: string
+    type?: string
 }

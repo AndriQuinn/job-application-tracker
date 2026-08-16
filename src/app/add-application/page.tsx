@@ -7,11 +7,14 @@ import { robotoCondensed } from "@/fonts/Fonts";
 import ButtonIcon from "@/components/buttons/ButtonIcon";
 import { addNewApplication } from "@/lib/actions";
 import { useForm, FormProvider, useFormContext, Controller } from "react-hook-form"
-import { ApplicationFormType, defaultValues } from "./type"
 import { useRouter } from "next/navigation"
 import { StatusBadge, StatusIndicatorComponent } from "@/components/Status";
 import { ComboBox } from "@/components/ComboBox";
 import { InputComponent } from "@/components/InputComponent";
+import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { applicationFormSchema, ApplicationFormType,defaultValues } from "@/lib/schemas/application"
+
 
 export default function AddApplicationPage() {
 
@@ -25,12 +28,24 @@ export default function AddApplicationPage() {
 
 function AddApplicationSection() {
 
-    const methods = useForm<ApplicationFormType>({ defaultValues })
+    const [idempotencyKey] = useState(() => crypto.randomUUID())
+    
+    const methods = useForm<ApplicationFormType>({ 
+        resolver: zodResolver(applicationFormSchema),
+        defaultValues 
+    })
+    
     const router = useRouter()
+    const { formState: { isSubmitting } } = methods
 
     async function onSubmit(data: ApplicationFormType) {
-        const result = await addNewApplication(data)
-        router.push('/dashboard')
+        const result = await addNewApplication(idempotencyKey,data)
+        if (!result.success) {
+            console.log("TOAST ERROR")
+            return
+        }
+
+        if (result.type !== "DUPLICATE_REQUEST") router.push("/dashboard")
     }
 
     return (
@@ -48,7 +63,7 @@ function AddApplicationSection() {
                         <NotesSection/>
                         <div className="flex flex-row w-[50vw] justify-end gap-x-4">
                             <ButtonIcon className="bg-white border border-surface-border py-2 px-4" label="Cancel" onClick={() => router.back()}/>
-                            <button type="submit" className="px-4 py-2 bg-gradient-blue text-white rounded-lg cursor-pointer">
+                            <button type="submit" className="px-4 py-2 bg-gradient-blue text-white rounded-lg cursor-pointer" disabled={isSubmitting} >
                                 Save application
                             </button>
                         </div>

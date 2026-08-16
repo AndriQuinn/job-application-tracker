@@ -1,6 +1,10 @@
 import { UserStat, Application } from "@/types"
 import { createSupabaseServerClient } from "../supabase/server"
-
+import { requireUser } from "../auth"
+import { checkRedisCache, setRedisCache } from "../redis/cache"
+import { ApplicationsByStatus } from "@/types"
+import { AppError } from "../errors"
+import { RedisKeys } from "../redis/redisKey"
 
 /**
  * Retrieves application statistics for the authenticated user.
@@ -23,17 +27,19 @@ export async function getApplicationStats(): Promise<{ allTime: UserStat, weekly
 
     const supabaseServer = await createSupabaseServerClient()
 
+    const user = await requireUser(supabaseServer)
+
+    const result = await checkRedisCache<{ allTime: UserStat, weekly: UserStat }>(RedisKeys.statsByUser(user.id))
+    if (result.hit) return result.body!
+
     const [{ data: allTimeStats, error: allTimeError },{ data: weeklyStats, error: weeklyError }] = await Promise.all([
         supabaseServer.rpc('count_applications').maybeSingle(),
         supabaseServer.rpc('count_applications', { days_back: 7 }).maybeSingle()
     ])
 
     if (allTimeError) {
-        console.log('Error in fetching dashboard stats: ', allTimeError)
-        return { 
-            allTime: { applied: 0, interview: 0, offer: 0, rejected: 0, total: 0 },
-            weekly: { applied: 0, interview: 0, offer: 0, rejected: 0, total: 0 }
-        }
+        console.log('SERVER ERROR in fetching dashboard stats: ', allTimeError)
+        throw new Error("Server error in getting application stats")
     }
 
     if (weeklyError) {
@@ -43,7 +49,12 @@ export async function getApplicationStats(): Promise<{ allTime: UserStat, weekly
             weekly: {applied: 0, interview: 0, offer: 0, rejected: 0, total: 0 }
         }
     }
-  
+
+    await setRedisCache(RedisKeys.statsByUser(user.id), {
+        allTime: allTimeStats as UserStat,
+        weekly: weeklyStats as UserStat
+    })
+
     return {
         allTime: allTimeStats as UserStat,
         weekly: weeklyStats as UserStat
@@ -65,14 +76,23 @@ export async function getApplicationStats(): Promise<{ allTime: UserStat, weekly
 export async function getRecentApplicaiton(): Promise<Application[]> {
 
     const supabaseServer = await createSupabaseServerClient()
-  
+
+    const user = await requireUser(supabaseServer)
+
+    const result = await checkRedisCache<Application[]>(RedisKeys.recentApplicationsByUser(user.id))
+    if (result.hit) return result.body!
+
     const { data, error } = await supabaseServer
         .rpc('get_recent_applications')
+        .eq('user_id', user!.id)
     
-    if (data) return data
-  
-    console.log('Server Error in fetching User Recent Applications: ', error)
-    return [] // Return an empty list so the dashboard can render even if the query fails.
+    if (error) {
+        console.log("SERVER ERROR in Getting Recent Application: ",error)    
+        throw new AppError('Something went wrong in getting recent applications', 'DB_ERROR')
+    }
+
+    await setRedisCache(RedisKeys.recentApplicationsByUser(user.id), data)
+    return data
 }
 
 /**
@@ -92,27 +112,28 @@ export async function getRecentApplicaiton(): Promise<Application[]> {
  *
  * @returns An object containing grouped applications and status counts.
  */
-export async function getAllApplicationsByStatus() {
-
+export async function getAllApplicationsByStatus(): Promise<ApplicationsByStatus> {
+    
     const supabaseServer = await createSupabaseServerClient()
+    
+    const user = await requireUser(supabaseServer)
+    
+    const result = await checkRedisCache<ApplicationsByStatus>(RedisKeys.allApplicationsByStatus(user.id))
+    
+    if(result.hit) return result.body!
+    
     const { data, error } = await supabaseServer
         .from('applications')
         .select('*')
         .order('date_added', { ascending: false })
+        .eq('user_id', user!.id)
         
     if (error) {
-        console.log('Server Error in fetching Application by Status:', error)
-        return { applied: [], interview: [], offer: [], rejected: [], stats:  { 
-            applied: 0,
-            interview: 0,
-            offer: 0,
-            rejected: 0,
-            total: 0 
-        }} 
+        console.log('SERVER ERROR in fetching Application by Status:', error)
+        throw new AppError('Something went wrong in getting application by status', 'DB_ERROR')
     }
 
     const applications = (data ?? []) as Application[]
-
     // Group applications by status for the Kanban board and dashboard statistics.
     const grouped = {
         applied: [] as Application[],
@@ -125,38 +146,50 @@ export async function getAllApplicationsByStatus() {
         grouped[application.status!].push(application);
     }
 
+    await setRedisCache(RedisKeys.allApplicationsByStatus(user.id), {
+        applied: grouped.applied,
+        interview: grouped.interview,
+        offer: grouped.offer,
+        rejected: grouped.rejected,
+    })
+
     return {
         applied: grouped.applied,
         interview: grouped.interview,
         offer: grouped.offer,
         rejected: grouped.rejected,
-        stats: { 
-            applied: grouped.applied.length,
-            interview: grouped.interview.length,
-            offer: grouped.offer.length,
-            rejected: grouped.rejected.length,
-            total: applications.length 
-        }
     }
 }
 
 /**
- * Deletes a job application by its unique identifier.
- *
- * Removes the corresponding record from the `applications` table.
- * If the deletion fails, the error is logged and no exception is thrown.
- *
- * @param applicationId The unique identifier of the application to delete.
- * @returns A promise that resolves when the delete operation completes.
- */
-export async function deleteApplication(applicationId: string) {
+
+Retrieves an application belonging to the authenticated user.
+
+@param applicationId The unique identifier of the application.
+@returns The application data, or null if not found or an error occurs.
+*/
+export async function getApplicationInfo(applicationId: string): Promise<Application> {
 
     const supabaseServer = await createSupabaseServerClient()
-  
-    const { error } = await supabaseServer 
+
+    const user = await requireUser(supabaseServer)
+
+    const result = await checkRedisCache<Application>(RedisKeys.applicationCache(user.id,applicationId))
+    if (result.hit) return result.body!
+
+    const { data, error } = await supabaseServer
         .from('applications')
-        .delete()
+        .select()
         .eq('application_id', applicationId)
-  
-    if (error) console.log('Server error in deleting application: ', error)
+        .eq('user_id', user!.id)
+        .single()
+
+    if (error) {
+        console.log('SERVER ERROR in getting application info: ', error)
+        throw new AppError('Something went wrong in getting application info', 'DB_ERROR')
+    }
+
+    await setRedisCache(RedisKeys.applicationCache(user.id,applicationId), data)
+
+    return data
 }

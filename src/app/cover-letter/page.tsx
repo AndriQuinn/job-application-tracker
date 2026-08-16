@@ -2,7 +2,6 @@
 'use client'
 
 import "@/app/globals.css";
-import { useState } from "react";
 import LinkButton from "@/components/buttons/LinkButton";
 import AppSideBar from "@/components/layout/AppSideBar";
 import { robotoCondensed } from "@/fonts/Fonts";
@@ -11,6 +10,10 @@ import { useCoverLetter } from "@/context/LetterContext";
 import { ComboBox } from "@/components/ComboBox";
 import ButtonIcon from "@/components/buttons/ButtonIcon";
 import { useUser } from "@/context/AuthContext";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, FormProvider, Controller } from "react-hook-form"
+import { coverLetterFormType, coverLetterSchema, defaultValues } from "@/lib/schemas/coverLetter";
+import { InputComponent } from "@/components/InputComponent";
 
 export default function CoverLetterPage() {
     
@@ -44,52 +47,67 @@ function JobDetailsSection() {
 
     const {user} = useUser()
     const TONE = ['Professional','Conversational', 'Concise']
-    const [currentTone, setCurrentTone] = useState(TONE[0])
-    const [form, setForm] = useState({
-        company: "",
-        role: "",
-        bullet: "",
-        tone: currentTone,
-        fullName: user?.name ?? "John Doe"
+    const methods = useForm<coverLetterFormType>({ 
+        resolver: zodResolver(coverLetterSchema),
+        defaultValues
     })
 
-    function handleChange (e: React.ChangeEvent<HTMLInputElement>)  {    
-        setForm(prev => ({
-            ...prev,                    
-            [e.target.name]: e.target.value 
-        }))
-    }
+    const { register, control } = methods
 
     const { setCoverLetter } = useCoverLetter()
 
-    async function handleGenerate(e: React.MouseEvent) {
+    async function onSubmit(data: coverLetterFormType) {
+        console.log("Send this: ",data)
         setCoverLetter(<SimpleSkeletonLoader/>)
-        e.preventDefault()
         const generate = await fetch("/api/gemini", {
             method: "POST",
             headers: { 
                 "Content-Type": "application/json" 
             },
-            body: JSON.stringify({ information: form }) 
+            body: JSON.stringify({ data,fullName: user?.name ?? "John Doe" }) 
         })
+
         const coverLetter = await generate.json()
-        setCoverLetter(coverLetter.content)
+        console.log("Result generated: ", coverLetter)
+
+        if(!coverLetter.ok) { 
+            setCoverLetter(<p> Gemini Unavailable </p>)
+            return
+        }
+
+        if (coverLetter.message != "RATELIMIT_EXCEED") {
+            setCoverLetter(coverLetter.content)
+            return
+        }
+        
+        setCoverLetter(<p>Slow down gee</p>)
     }
 
     return (
         <div className="flex flex-col items-start col-span-2 gap-y-2 bg-white p-5 rounded-xl border border-surface-border h-fit">
             <h2 className={`font-semibold ${robotoCondensed}`}> Job Details </h2>
-            <form className="flex flex-col gap-y-2 w-full">
-                <label className="text-xs"> Company </label>
-                <input type="text" name="company" value={form.company} onChange={handleChange} className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" placeholder="eg. Google"/>
-                <label className="text-xs"> Role </label>
-                <input type="text" name="role" value={form.role} onChange={handleChange} className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" placeholder="eg. Software Engineer"/>
-                <label className="text-xs"> About you </label>
-                <input type="text" name="bullet" value={form.bullet} onChange={handleChange} className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs"/>
-                <p className="text-gray text-[10px]"> One bullet per line. Be specific.</p>
-                <ComboBox options={TONE} onChange={setCurrentTone} value={currentTone} label="Tone" className="w-full"/>
-                <ButtonIcon label="Generate cover letter" onClick={handleGenerate} icon={Zap} size={16}  className="text-center text-white font-semibold bg-gradient-blue p-3 w-full rounded-md"/>
-            </form>
+            
+            <FormProvider {...methods}>
+                <form className="flex flex-col gap-y-2 w-full">
+                    <InputComponent label="Company" className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" placeholder="eg. Google"  {...register("company")}/>
+                    <InputComponent label="Role" className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" placeholder="eg. Software Engineer" {...register("position")}/>
+                    <InputComponent label="About you" className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" {...register("aboutUser")}/>
+                    <p className="text-gray text-[10px]"> One bullet per line. Be specific.</p>
+                    <Controller
+                        name="tone"
+                        control={control}
+                        render={({ field }) => (
+                            <ComboBox
+                                label="Tone"
+                                options={TONE}
+                                value={field.value}
+                                onChange={field.onChange}
+                            />
+                        )}
+                    />
+                    <ButtonIcon label="Generate cover letter" onClick={methods.handleSubmit(onSubmit)} icon={Zap} size={16}  className="text-center text-white font-semibold bg-gradient-blue p-3 w-full rounded-md"/>
+                </form>
+            </FormProvider>
         </div>
     )
 }

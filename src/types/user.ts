@@ -21,6 +21,13 @@ export type ApplicationBoxInfo = Pick<Application, "application_id" | "company" 
 
 export type StatusType = "applied" | "interview" | "offer" | "rejected";
 
-export type ProfileBarProps = Partial<Pick<User, "name" | "email" | "avatar_url">>
+export type ProfileBarProps = Partial<Pick<User, "name" | "email" | "avatar_url" | "user_id">>
 
 export type Application = Database['public']['Tables']['applications']['Row']
+
+export type ApplicationsByStatus = {
+    applied:  Application[],
+    interview:  Application[],
+    offer:  Application[],
+    rejected:  Application[],
+}

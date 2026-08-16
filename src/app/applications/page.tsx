@@ -4,11 +4,11 @@ import ApplicationPage from "./ApplicationPage";
 
 export default async function Page() {
 
-    const { applied, interview, offer, rejected, stats } = await getAllApplicationsByStatus()
+    const { applied, interview, offer, rejected } = await getAllApplicationsByStatus()
 
     return (
         <ApplicationPage 
-            applications={{ applied, interview, offer, rejected, stats }}  
+            applications={{ applied, interview, offer, rejected }}  
         />
     )
 }
