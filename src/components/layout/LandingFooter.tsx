@@ -1,5 +1,7 @@
 import "@/app/globals.css";
 
+import IconComponent from "../IconComponent.";
+
 export default function LandingFooter() {
     return (
         <footer className="flex flex-col bg-dark-black justify-between items-center gap-y-5 p-5 border-top-color-gray md:flex-row md:px-16 md:py-8 md:gap-y-0">
@@ -12,8 +14,9 @@ export default function LandingFooter() {
 
 function Logo(){
     return (
-        <div>
-            <h1 className="font-semibold text-lg text-gradient-blue"> JobTrckr </h1>
+        <div className="flex flex-row justify-between gap-x-2 items-center">
+            <IconComponent icon={"/paper-plane.svg"}/>
+            <h1 className="font-bold text-lg text-white"> Traba </h1>
         </div>
     )
 }

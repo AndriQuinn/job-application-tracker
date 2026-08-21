@@ -36,7 +36,7 @@ export const FEATURELIST: Feature[] = [
         icon: "/padlock.svg",
         title: "Secure by default",
         description:
-          "Your data lives in your own Supabase instance. Row-level security ensures you only ever see your own applications.",
+          "Built with security in mind. Your data is securely isolated, with row-level security enforcing access controls to help ensure users only access the information they're authorized to see.",
     },
     {
         icon: "/notes.svg",

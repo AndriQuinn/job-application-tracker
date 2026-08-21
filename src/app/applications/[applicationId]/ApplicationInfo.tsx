@@ -2,7 +2,6 @@
 'use client'
 
 import { AppSideBar } from "@/components/layout";
-import LinkButton from "@/components/buttons/LinkButton";
 import { robotoCondensed } from "@/fonts/Fonts";
 import { PencilLine, Check, Zap, MoveLeft } from "lucide-react";
 import { StatusBadge } from "@/components/Status";
@@ -10,7 +9,7 @@ import { deleteApplication } from "@/lib/actions";
 import { useRouter } from "next/navigation"
 import Modal from "@/components/Modal";
 import { useModal } from "@/context/ModalContext";
-import ButtonIcon from "@/components/buttons/ButtonIcon";
+import { ButtonIcon } from "@/components/buttons/ButtonIcon";
 import { useForm, FormProvider, useFormContext, Controller } from "react-hook-form"
 import { InputComponent } from "@/components/InputComponent";
 import { updateApplication } from "@/lib/actions";
@@ -19,6 +18,8 @@ import { formatDateStamp } from "@/lib/utils/formatDate";
 import { getInitials } from "@/lib/utils/formatString";
 import { PopUpDeleteModal } from "@/components/PopUpDeleteModal";
 import { useState } from "react";
+import {toast} from "sonner"
+import MobileNavbar from "@/components/layout/MobileNavbar";
 
 export type DetailItem = {
     label: string | null | undefined, 
@@ -30,7 +31,8 @@ export function ApplicationInfo({application} : {application: Application}) {
     return (
         <>
             <Modal/>
-            <div className="grid grid-cols-6 bg-surface min-h-screen">
+            <div className="grid grid-cols-1 lg:grid-cols-6 bg-slate-50 min-h-screen">
+                <MobileNavbar/>
                 <AppSideBar/>
                 <ApplicationInfoSection application={application}/>
             </div>   
@@ -77,42 +79,66 @@ function ApplicationInfoSection({application} : {application: Application}) {
         
         const result = await updateApplication(idempotencyKey,application!.application_id, changes)
         if (!result.success) {
-            console.log("TOAST ERROR")
+            toast.error("Sorry something went wrong!")
             return
         }
 
-        if (result.type !== "DUPLICATE_REQUEST") router.replace("/applications")
+        if (result.type !== "DUPLICATE_REQUEST") {
+            toast.success("Changes saved!")
+            router.replace("/applications")
+        }
     }
 
     return (
-        <main className="flex flex-col col-span-5 px-8 py-12 gap-y-5 h-screen overflow-y-auto">
+        <main className="flex flex-col col-span-1 px-3 py-12 gap-y-5 h-screen overflow-y-auto min-[400px]:px-10 min-[600px]:px-32 md:px-8 lg:col-span-5">
 
-            <header className="flex flex-row justify-between items-center md:w-[60vw]">
+            <header className="flex flex-col justify-between items-start items-start gap-y-5 md:flex-row lg:items-center lg:w-[60vw]">
                 <div className="flex flex-col gap-y-1 items-start">
                     <div className="flex flex-row gap-x-2">
-                        <LinkButton href="/applications" startIcon={MoveLeft} label="Applications" className="text-gray"/> 
+                        <ButtonIcon 
+                            buttonOptions={{href: "/applications", arialLabel: "applications"}} 
+                            iconOptions={{icon: MoveLeft}} 
+                            labelOptions={{label: "Applications", className:"text-gray"}} 
+                        /> 
                         <p> {`/ ${application.company}`} </p>
                     </div>
                     <h1 className={`text-black text-2xl font-bold  ${robotoCondensed}`}> {application!.position} </h1> 
                     <h2 className="text-gray text-md capitalize"> {`${application!.status} ${dateAdded[1]} ${dateAdded[2]} ${dateAdded[3]}`} </h2>
                 </div>
                 <div className="flex flex-row gap-x-2">
-                    <LinkButton href={"/cover-letter"} icon={PencilLine} label="Generate cover letter" className="px-4 py-2 flex flex-col bg-white rounded-lg border border-surface-border"/>
-                    <ButtonIcon onClick={methods.handleSubmit(onSubmit)} disabled={!methods.formState.isDirty || isSubmitting} icon={Check} label="Save changes" className={`px-4 py-2 transition ${Object.keys(dirtyFields).length > 0 ? "text-white font-semibold rounded-lg bg-gradient-blue" : "bg-gray/10 border border-gray/20 text-gray"}`}/>
+                    <ButtonIcon 
+                        buttonOptions={{
+                            href: "/cover-letter",
+                            className: "px-4 py-2 flex flex-col bg-white rounded-lg border border-slate-200 hidden lg:block", 
+                            arialLabel: "cover letter"
+                        }} 
+                        iconOptions={{icon:PencilLine}} 
+                        labelOptions={{label: "Generate cover letter"}} 
+                        />
+                    <ButtonIcon 
+                        buttonOptions={{
+                            onClick: methods.handleSubmit(onSubmit),
+                            disabled:!methods.formState.isDirty || isSubmitting,
+                            className: `px-4 py-2 cursor-pointer transition ${Object.keys(dirtyFields).length > 0 ? "text-white font-semibold rounded-lg bg-gradient-blue" : "bg-gray/10 border border-gray/20 text-gray rounded-lg"}`,
+                            arialLabel: "save changes"
+                        }}  
+                        iconOptions={{icon: Check}} 
+                        labelOptions={{label: `${isSubmitting ? "Saving..." : "Save changes"}`, className: `transition ${Object.keys(dirtyFields).length > 0 ? "text-white font-semibold" : "text-gray"}`}} 
+                    />
                 </div>
             </header>
 
             <FormProvider {...methods}>
-                <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-5 md:w-[60vw]" >
+                <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-5 lg:w-[60vw]" >
                     <TopBannerInfo application={application}/>
-                    <div className="grid grid-cols-10 bg-surface gap-5">
-                        <div className="flex flex-col col-span-6 gap-y-5">
+                    <div className="grid grid-cols-1 bg-surface gap-5 md:grid-cols-2 lg:grid-cols-10">
+                        <div className="flex flex-col cols-span-1 gap-y-5 order-2 md:order-1 lg:col-span-6">
                             <JobDetailsSection/>
                             <ContactSection/>
                             <NotesSection/>
                             <RemoveApplicationSection applicationId={application!.application_id} company={application!.company} position={application!.position}/>
                         </div>
-                        <div className="flex flex-col col-span-4 gap-y-5">
+                        <div className="flex flex-col gap-y-5 order-1 md:order-2 lg:col-span-4">
                             <DatesSection/>
                             <GenerateCoverLetterSection/>
                         </div>
@@ -131,7 +157,7 @@ function TopBannerInfo({application} : {application: Application}) {
     const { control } = useFormContext<Application>()
 
     return (
-        <section className="flex flex-row justify-between bg-white border border-surface-border p-8 rounded-xl md:w-[60vw]">
+        <section className="flex flex-col justify-between bg-white border border-slate-200 p-4 rounded-xl w-full gap-y-2 md:flex-row md:p-8 lg:w-[60vw]">
 
             <div className="flex flex-row gap-x-2 justify-start items-center">
                 <div className="bg-gray/8 border border-gray/40 rounded-xl p-4">
@@ -150,7 +176,7 @@ function TopBannerInfo({application} : {application: Application}) {
                     name="status"
                     control={control}
                     render={({ field }) => (
-                        <div className="flex flex-row gap-x-4">
+                        <div className="flex flex-row gap-x-2 lg:gap-x-4">
                             <button className="bg-transparent cursor-pointer" type="button" onClick={() => field.onChange("applied")}> 
                                 <StatusBadge status="applied" active={field.value == "applied"} className="text-[10px] font-semibold py-[6px] px-[12px] rounded-full capitalize"/>
                             </button>
@@ -186,7 +212,7 @@ function JobDetailsSection() {
     ]
 
     return (
-        <section className="w-full bg-white border border-surface-border p-5 rounded-xl ">
+        <section className="w-full bg-white border border-slate-200 p-5 rounded-xl ">
             <h2 className="text-gray text-md uppercase font-semibold tracking-wider"> Job Details </h2>
             <div className="h-[1px] bg-black/10 w-full my-2"></div>
             <div className="grid grid-cols-2 gap-10 my-5">
@@ -209,7 +235,7 @@ function ContactSection() {
     ]
     
     return (
-        <section className="w-full bg-white border border-surface-border p-5 rounded-xl">
+        <section className="w-full bg-white border border-slate-200 p-5 rounded-xl">
             <h2 className="text-gray text-md uppercase font-semibold tracking-wider"> Contact & Recruiter </h2>
             <div className="h-[1px] bg-black/10 w-full my-2"></div>
             <div className="grid grid-cols-2 gap-10 my-5">
@@ -226,7 +252,7 @@ function NotesSection() {
     const { register } = useFormContext<Application>()
 
     return (
-        <section className="w-full bg-white border border-surface-border p-5 rounded-xl">
+        <section className="w-full bg-white border border-slate-200 p-5 rounded-xl">
             <h2 className="text-gray text-md uppercase font-semibold tracking-wider"> Notes </h2>
             <div className="h-[1px] bg-black/10 w-full my-2"></div>
             <InputComponent  className="focus:outline-none" {...register("info")}/>
@@ -240,7 +266,13 @@ function RemoveApplicationSection({applicationId, company, position}: {applicati
     const { setOpen, setContent } = useModal()
 
     async function deleteApplicationTrigger() {
-        await deleteApplication(applicationId)
+        const result = await deleteApplication(applicationId)
+        if (!result.success) {
+            toast.error("Sorry something went wrong!")
+            console.log(result.message)
+        }
+
+        toast.success("Application deleted!")
         router.push('/applications')
         setOpen(false)
     }
@@ -251,12 +283,19 @@ function RemoveApplicationSection({applicationId, company, position}: {applicati
     }
 
     return (
-        <section className="flex flex-row justify-between w-full bg-white border border-delete-border p-5 rounded-xl h-fit gap-y-2">
+        <section className="flex flex-col justify-between w-full bg-white border border-delete-border p-5 rounded-xl h-fit gap-y-2 lg:flex-row">
             <div className="flex flex-col">
                 <h2 className="text-[14px] tracking-wider"> Remove this application </h2>
                 <p className="text-[12px]"> Permanently deletes this job and all associated data </p>
             </div>
-            <ButtonIcon onClick={() => handleDeleteApplication()} label="Delete application" className="text-center text-delete-main font-semibold border border-delete-border p-1 px-3 rounded-md hover:bg-red-100"/>
+            <ButtonIcon 
+                buttonOptions={{
+                    onClick: () => handleDeleteApplication(), 
+                    className: "border border-delete-border p-1 px-3 rounded-md hover:bg-red-50 transition cursor-pointer",
+                    arialLabel: "delete application"
+                }} 
+                labelOptions={{label: "Delete application", className: "text-red-600 text-center font-semibold"}} 
+                />
         </section>
     )
 } 
@@ -266,7 +305,7 @@ function DatesSection() {
     const { register } = useFormContext<Application>()
 
     return (
-        <section className="w-full bg-white border border-surface-border p-5 rounded-xl h-fit">
+        <section className="w-full bg-white border border-slate-200 p-5 rounded-xl h-fit">
             <h2 className="text-gray text-md uppercase font-semibold tracking-wider"> Dates </h2>
             <div className="h-[1px] bg-black/10 w-full my-2"></div>
             <div className="grid grid-cols-1 gap-y-10">
@@ -283,8 +322,12 @@ function GenerateCoverLetterSection() {
         <section className="flex flex-col w-full bg-blue-100/50 border border-blue/25 p-5 rounded-xl h-fit gap-y-2">
             <h2 className="text-gray text-md uppercase font-semibold tracking-wider"> Cover Letter </h2>
             <div className="h-[1px] bg-black/10 w-full"></div>
-            <p> No cover letter generated yet for this application. </p>
-            <LinkButton href="/cover-letter" label="Generate cover letter" icon={Zap} size={16}  className="text-center text-white font-semibold bg-gradient-blue p-3 w-full rounded-md"/>
+            <p> Generate a professional cover letter in seconds. </p>
+            <ButtonIcon 
+                buttonOptions={{href: "/cover-letter", className: "text-center bg-gradient-blue p-3 w-full rounded-md", arialLabel: "cover letter"}} 
+                labelOptions={{label: "Generate cover letter", className: "text-white font-semibold"}} 
+                iconOptions={{icon: Zap, size:16, className:"me-2 text-white"}}   
+            />
         </section>
     )
 }

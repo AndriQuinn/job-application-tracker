@@ -1,5 +1,6 @@
 import "@/app/globals.css"
-import LinkButton from "@/components/buttons/LinkButton"
+import { ButtonIcon } from "../buttons/ButtonIcon"
+import IconComponent from "../IconComponent."
 
 export default function LandingNavbar() {
 
@@ -13,14 +14,17 @@ export default function LandingNavbar() {
 
 function Logo(){
     return (
-        <div>
-            <h1 className="font-bold text-lg text-gradient-blue"> JobTrckr </h1>
+        <div className="flex flex-row justify-between gap-x-2 items-center">
+            <IconComponent icon={"/paper-plane.svg"}/>
+            <h1 className="font-bold text-lg text-white"> Traba </h1>
         </div>
     )
 }
 
 function CTAButton() {
     return (
-        <LinkButton external="" icon={"/github.svg"} label={"GitHub"} arialLabel="github-link" className="text-white rounded-lg py-2 px-4 border border-darkgray transition hover:border-white"/>
+        <ButtonIcon buttonOptions={{external: "/hello",
+            arialLabel:"github-link", className:"text-white rounded-lg py-2 px-4 border border-slate-200/20 transition hover:border-white"
+        }} iconOptions={{icon: "/github.svg",alt: "github"}} labelOptions={{label: "GitHub"}}/>
     )
 }

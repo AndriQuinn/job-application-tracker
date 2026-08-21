@@ -17,15 +17,11 @@
 
 @theme inline {
   --color-lightgray: #161b22;
-  --color-darkgray: #21262d;
   --color-gray: #8b949e;
   --color-black: #0d1117;
   --color-cyan: #5de0e6;
   --color-transparent-black: rgba(13, 17, 23, .95);
-  --color-surface: #f7f8fc;
-  --color-surface-border: #e4e8f0;
   --color-blue: #004aad;
-  --color-surface2: #f1f4f9;
   --color-yellow-stat: #f7c948;
   --color-green-stat: #56d364;
   --color-red-stat: #f85149;
@@ -37,9 +33,7 @@
   --color-yellow-badge-bg: rgba(247,201,72,.12);
   --color-green-badge-bg: rgba(86,211,100,.12);
   --color-red-badge-bg: rgba(248,81,73,.12);
-  --color-delete-bg: #ffebe9;
   --color-delete-border: #ffc1c0;
-  --color-delete-main: #cf222e;
 }
 
 .text-gradient-blue {
@@ -60,3 +54,13 @@
 .bg-active-nav {
   background: var(--active-nav);
 }
+
+/*
+    tailwind utilities to be used
+    *-slate-50 - main background application
+    *-slate-200 - border for panels/grid in main background application
+    *-white - main background for panels/grid
+    *-slate-100 - secondary background for panels/grid 
+    *-red-600 = dark color red 
+    *-red-50 = background pinkish red
+*/

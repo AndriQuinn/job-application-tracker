@@ -2,10 +2,10 @@
 "use client"
 
 import { robotoCondensed } from "@/fonts/Fonts";
-import LinkButton from "@/components/buttons/LinkButton";
-import ButtonIcon from "@/components/buttons/ButtonIcon";
 import { Provider } from "@supabase/supabase-js";
 import { supabaseClient } from "@/lib/supabase/client";
+import { ButtonIcon } from "@/components/buttons/ButtonIcon";
+import IconComponent from "@/components/IconComponent.";
 
 export default function AuthPage() {
     return (
@@ -19,16 +19,16 @@ export default function AuthPage() {
 
 function Header() {
     return (
-        <header className="">
-            <h1 className={`text-white text-xl tracking-wider font-bold ${robotoCondensed}`}> JobTrackr </h1>
-            <p className="text-gray text-xs md:text-md"> Track smarter. Land faster. </p>
+        <header className="flex flex-row justify-between gap-x-2 items-center">
+            <IconComponent icon={"/paper-plane.svg"}/>
+            <h1 className={`font-bold text-lg text-white ${robotoCondensed}`}> Traba </h1>
         </header>
     )
 }
 
 function AuthSection() {
     return (
-            <div className="flex flex-col rounded-xl border border-darkgray gap-y-10 p-8 bg-lightgray ">
+            <div className="flex flex-col rounded-xl border border-slate-200/40 gap-y-10 p-8 bg-lightgray ">
                 <AuthMethod/>
                 <AuthForm/>                
                 <CTASection/>
@@ -39,8 +39,8 @@ function AuthSection() {
 function AuthMethod() {
     return (
         <div className="flex flex-row p-[3px] w-full text-center bg-black rounded-sm">
-            <LinkButton label="Sign in" className="flex-1 p-1 text-white font-bold bg-darkgray rounded-sm"/>
-            <LinkButton label="Sign up" className="flex-1 p-1 text-gray font-bold rounded-sm"/>
+            <ButtonIcon labelOptions={{label: "Sign in"}} buttonOptions={{className:"flex-1 p-1 text-white font-bold bg-slate-200/10 rounded-sm", defaultStyle: true, arialLabel: "sign in"}}/>
+            <ButtonIcon labelOptions={{label: "Sign up"}} buttonOptions={{className:"flex-1 p-1 text-gray font-bold rounded-sm", defaultStyle: true, arialLabel: "sign up"}}/>
         </div>
     )
 }
@@ -73,14 +73,35 @@ function CTASection() {
 
     return(
         <div className="flex flex-col items-center gap-y-5 w-full">
-            <LinkButton label="Sign in" className="font-semibold py-2 text-white w-full rounded-lg bg-gradient-blue"/>
+            <ButtonIcon 
+                labelOptions={{label:"Sign in", className: "font-semibold text-white"}} 
+                buttonOptions={{className:"py-2 w-full rounded-lg bg-gradient-blue", defaultStyle: true, arialLabel: "sign in"}}
+            />
             <div className="flex items-center gap-x-3 w-full ">
-                <div className="flex-1 h-px border border-darkgray"></div>
+                <div className="flex-1 h-px border border-slate-200/20"></div>
                 <span className="text-sm text-gray">or</span>
-                <div className="flex-1 h-px border border-darkgray"></div>
+                <div className="flex-1 h-px border border-slate-200/20"></div>
             </div>
-            <ButtonIcon label="Continue with Google" onClick={() => handleSignIn('google')} className="font-semibild py-2 bg-darkgray border border-gray text-white w-full rounded-lg" icon={"/google.svg"}/>
-            <ButtonIcon label="Continue with GitHub" onClick={() => handleSignIn('github')} className="font-semibild py-2 bg-darkgray border border-gray text-white w-full rounded-lg" icon={"/github.svg"}/>
+            <ButtonIcon 
+                labelOptions={{label:"Continue with Google"}} 
+                buttonOptions={{
+                    onClick: () => handleSignIn('google'), 
+                    defaultStyle: true,
+                    className: "py-2 bg-black border border-gray w-full rounded-lg text-white text-[14px]", 
+                    arialLabel: "continue with google"
+                }} 
+                iconOptions={{icon:"/google.svg", alt:"github icon"}}
+            />
+            <ButtonIcon 
+                labelOptions={{label:"Continue with GitHub"}}     
+                buttonOptions={{
+                    onClick: () => handleSignIn('github'), 
+                    defaultStyle: true,
+                    className:"py-2 bg-black border border-gray w-full rounded-lg text-white text-[14px]", 
+                    arialLabel: "continue with github"
+                }} 
+                iconOptions={{icon: "/github.svg", alt:"github icon"}}
+            />
         </div>
     )
 }

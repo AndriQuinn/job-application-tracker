@@ -28,6 +28,6 @@ export function StatusIndicatorComponent({ status }: {status: StatusType}) {
 
 export function StatusBadge({status, active = true, className = "text-[10px] font-semibold py-[2px] px-[8px] rounded-full capitalize"} : {status: StatusType, active?: boolean, className?: string}) {
     return (
-        <span className={`${className} ${active ? StatusIndicator[status].style : "bg-surface border border-surface-border"}`}> {status} </span>
+        <span className={`${className} ${active ? StatusIndicator[status].style : "bg-slate-50 border border-slate-200"}`}> {status} </span>
     )
 }

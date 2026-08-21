@@ -2,23 +2,30 @@
 'use client'
 
 import "@/app/globals.css";
-import LinkButton from "@/components/buttons/LinkButton";
 import AppSideBar from "@/components/layout/AppSideBar";
 import { robotoCondensed } from "@/fonts/Fonts";
 import { Zap } from "lucide-react";
 import { useCoverLetter } from "@/context/LetterContext";
 import { ComboBox } from "@/components/ComboBox";
-import ButtonIcon from "@/components/buttons/ButtonIcon";
+import { ButtonIcon } from "@/components/buttons/ButtonIcon";
 import { useUser } from "@/context/AuthContext";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, FormProvider, Controller } from "react-hook-form"
 import { coverLetterFormType, coverLetterSchema, defaultValues } from "@/lib/schemas/coverLetter";
 import { InputComponent } from "@/components/InputComponent";
+import { toast } from "sonner"
+import MobileNavbar from "@/components/layout/MobileNavbar";
+import { useEffect } from "react";
 
 export default function CoverLetterPage() {
+
+    useEffect(() => {
+        document.title = "Traba: Cover Letter";
+    }, []);
     
     return (
-        <div className="grid grid-cols-6 bg-surface min-h-screen">
+        <div className="grid grid-cols-1 lg:grid-cols-6 bg-slate-50 min-h-screen">
+            <MobileNavbar/>
             <AppSideBar/>    
             <CoverLetterContent/>
         </div>
@@ -27,12 +34,12 @@ export default function CoverLetterPage() {
 
 function CoverLetterContent() {
     return (
-        <main className="flex flex-col col-span-5 px-8 py-12 gap-y-8 h-screen overflow-y-auto">
+        <main className="flex flex-col px-3 py-12 gap-y-8 h-screen overflow-y-auto min-[400px]:px-10 min-[600px]:px-32 md:px-8 lg:col-span-5">
             <header className="flex flex-col gap-y-1">
                 <h1 className={`text-black text-2xl font-semibold  ${robotoCondensed}`}> Cover Letter </h1>
                 <h2 className="text-gray text-sm"> Generate a tailored cover letter with AI  </h2>
             </header>
-            <div className="grid grid-cols-6 gap-x-5">
+            <div className="grid grid-cols-1 gap-y-5 lg:gap-y-0 lg:gap-x-5 lg:col-span-4 lg:grid-cols-6">
                 <JobDetailsSection/>
                 <GeneratedCoverLetterSection/>
             </div>
@@ -52,7 +59,7 @@ function JobDetailsSection() {
         defaultValues
     })
 
-    const { register, control } = methods
+    const { register, control, formState: { isSubmitting } } = methods
 
     const { setCoverLetter } = useCoverLetter()
 
@@ -84,14 +91,14 @@ function JobDetailsSection() {
     }
 
     return (
-        <div className="flex flex-col items-start col-span-2 gap-y-2 bg-white p-5 rounded-xl border border-surface-border h-fit">
+        <div className="flex flex-col items-start col-span-2 gap-y-2 bg-white p-5 rounded-xl border border-slate-200 h-fit">
             <h2 className={`font-semibold ${robotoCondensed}`}> Job Details </h2>
             
             <FormProvider {...methods}>
                 <form className="flex flex-col gap-y-2 w-full">
-                    <InputComponent label="Company" className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" placeholder="eg. Google"  {...register("company")}/>
-                    <InputComponent label="Role" className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" placeholder="eg. Software Engineer" {...register("position")}/>
-                    <InputComponent label="About you" className="w-full text-sm p-2 bg-surface rounded-lg border border-surface-border placeholder:text-xs" {...register("aboutUser")}/>
+                    <InputComponent label="Company" className="w-full text-sm p-2 bg-surface rounded-lg border border-slate-200 placeholder:text-xs" placeholder="eg. Google"  {...register("company")}/>
+                    <InputComponent label="Role" className="w-full text-sm p-2 bg-surface rounded-lg border border-slate-200 placeholder:text-xs" placeholder="eg. Software Engineer" {...register("position")}/>
+                    <InputComponent label="About you" className="w-full text-sm p-2 bg-surface rounded-lg border border-slate-200 placeholder:text-xs" {...register("aboutUser")}/>
                     <p className="text-gray text-[10px]"> One bullet per line. Be specific.</p>
                     <Controller
                         name="tone"
@@ -105,7 +112,16 @@ function JobDetailsSection() {
                             />
                         )}
                     />
-                    <ButtonIcon label="Generate cover letter" onClick={methods.handleSubmit(onSubmit)} icon={Zap} size={16}  className="text-center text-white font-semibold bg-gradient-blue p-3 w-full rounded-md"/>
+                    <ButtonIcon 
+                        labelOptions={{label: `${isSubmitting ? "Generating..." : "Generate cover letter"}`, className: "text-white font-semibold"}} 
+                        buttonOptions={{
+                            onClick: methods.handleSubmit(onSubmit),
+                            className: `text-center transition p-3 bg-gradient-blue w-full rounded-md cursor-pointer ${isSubmitting ? "brightness-85":"brightness-100"}`,
+                            disabled: isSubmitting,
+                            arialLabel: "Generate cover letter"
+                        }} 
+                        iconOptions={{icon: Zap, size: 16, className: "text-white me-2"}}  
+                    />
                 </form>
             </FormProvider>
         </div>
@@ -115,14 +131,69 @@ function JobDetailsSection() {
 function GeneratedCoverLetterSection() {
 
     const { coverLetter } = useCoverLetter()
+    
+    async function handleCopy(text: string) {
+        try {
+            await navigator.clipboard.writeText(text)
+            toast.success("Copied to clipboard", {
+                style: {
+                    background: "#fff",
+                    color: "#000"
+                }
+            })
+        } catch (err) {
+            console.log("Failed to copy:", err)
+        }
+    }
+
+    async function downloadCoverLetter() {
+        
+        const text = coverLetter?.toString() ?? ""
+        console.log("Send this", text)
+        try {
+
+            const response = await fetch("/api/download-cover-letter", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text })
+            })
+
+            if (!response.ok) toast.error("Sorry document downloading is currently unavailable")
+
+            const blob = await response.blob()
+            const url = URL.createObjectURL(blob)
+            const a = document.createElement("a")
+            a.href = url
+            a.download = "cover-letter.docx"
+            a.click()
+            URL.revokeObjectURL(url)
+
+        } catch(err) {
+            toast.error("Sorry document downloading is currently unavailable")
+        }
+    }
 
     return (
-        <div className="flex flex-col items-start col-span-4 gap-y-5 bg-white p-5 rounded-xl border border-surface-border ">
+        <div className="flex flex-col items-start col-span-4 gap-y-5 bg-white p-5 rounded-xl border border-slate-200 ">
             <div className="flex flex-row justify-between w-full">
                 <h2 className="text-md font-semibold"> Generated cover letter </h2>
                 <div className="flex flex-row gap-x-2" >
-                    <LinkButton label="Copy" className="px-2 py-1 rounded-md border border-black/5 bg-surface2 text-black/70"/>
-                    <LinkButton label="Download" className="px-2 py-1 rounded-md border border-black/5 bg-surface2 text-black/70"/>
+                    <ButtonIcon 
+                        labelOptions={{label: "Copy", className: "text-black/70"}} 
+                        buttonOptions={{
+                            onClick: () => handleCopy(coverLetter?.toString() ?? ""),
+                            className: "px-2 py-1 cursor-pointer rounded-md border border-black/5 bg-slate-100",
+                            arialLabel: "Copy"
+                        }}
+                    />
+                    <ButtonIcon 
+                        labelOptions={{label: "Download", className: "text-black/70"}} 
+                        buttonOptions={{
+                            onClick: () => downloadCoverLetter(),
+                            className: "px-2 py-1 rounded-md border border-black/5 bg-slate-100 cursor-pointer",
+                            arialLabel: "Download"
+                        }}
+                    />
                 </div>
             </div>
             <div className="bg-black/10 h-[1px] w-full"></div>

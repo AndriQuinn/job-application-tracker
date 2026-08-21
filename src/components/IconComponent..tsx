@@ -1,7 +1,12 @@
 import Image from "next/image"
-import { ButtonBase } from "@/types/ButtonBase"
+import { LucideIcon } from "lucide-react"
 
-type IconProps = Pick<ButtonBase, "size" | "alt"  | "className" | "icon" >
+export type IconProps = {
+    size?: number
+    alt?: string 
+    className?: string
+    icon?: LucideIcon | string 
+}
 
 export default function IconComponent({icon: Icon, alt, className, size = 20} : IconProps) {
 

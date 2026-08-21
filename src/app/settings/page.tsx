@@ -4,8 +4,8 @@
 import "@/app/globals.css";
 import { AppSideBar } from "@/components/layout";
 import { robotoCondensed } from "@/fonts/Fonts";
-import ButtonIcon from "@/components/buttons/ButtonIcon";
-import { useState, useRef } from "react";
+import { ButtonIcon } from "@/components/buttons/ButtonIcon";
+import { useState, useRef, useEffect } from "react";
 import Switch from "@/components/buttons/Switch";
 import { useUser } from "@/context/AuthContext";
 import { deleteAllApplications, deleteUserAccount } from "@/lib/actions";
@@ -14,6 +14,8 @@ import IconComponent from "@/components/IconComponent.";
 import { createSupabaseClient } from "@/lib/supabase/client";
 import { useModal } from "@/context/ModalContext";
 import Modal from "@/components/Modal";
+import { toast } from "sonner";
+import MobileNavbar from "@/components/layout/MobileNavbar";
 
 type ModalContentProps = {
     onClose: () => void
@@ -24,12 +26,17 @@ type ModalContentProps = {
 
 export default function SettingsPage() {
 
+    useEffect(() => {
+        document.title = "Traba: Settings";
+    }, []);
+
     const { user } = useUser()
 
     return (
         <>  
             <Modal/>
-            <div className="grid grid-cols-6 bg-surface min-h-screen overflow-hidden">
+            <div className="grid grid-cols-1 bg-slate-50 min-h-screen lg:grid-cols-6">
+                <MobileNavbar/>
                 <AppSideBar/>
                 {!user ? <SimpleSkeletonLoader/> : <SettingsSection/>}
             </div>   
@@ -39,7 +46,7 @@ export default function SettingsPage() {
 
 function SettingsSection() {
     return (
-        <main className="flex flex-col col-span-5 px-8 py-12 gap-y-8 h-screen overflow-y-auto">
+        <main className="flex flex-col col-span-1 px-3 py-12 gap-y-8 lg:h-screen lg:overflow-y-auto min-[400px]:px-10 min-[600px]:px-32 md:px-8 lg:col-span-5 ">
             <header className="flex flex-col gap-y-1">
                 <h1 className={`text-black text-2xl font-semibold  ${robotoCondensed}`}> Settings </h1>
                 <h2 className="text-gray text-sm"> Manage your account and preferences </h2>
@@ -72,9 +79,13 @@ function ProfileSettings() {
             data: { full_name: username }
         })
 
-        if (error) console.log('Error in updating username', error)
-    }
+        if (error) {
+            toast.error("Sorry something went wrong!")
+            console.log('Error in updating username', error)
+        }
 
+        toast.success("Changes saved!")
+    }
 
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
         setUserName(e.target.value)
@@ -89,25 +100,25 @@ function ProfileSettings() {
     }
 
     return (
-        <section className="flex flex-col bg-white w-[50vw] rounded-xl border border-surface-border">
+        <section className="flex flex-col bg-white w-full rounded-xl border border-slate-200 lg:w-[50vw]">
             <header className="flex flex-col py-4 px-5">
                 <h2 className="text-sm font-semibold"> Profile</h2>
                 <h3 className="text-gray text-xs"> Your personal information </h3>
             </header>
-            <div className="bg-surface-border h-[1px] w-full"></div>
-            <div className="flex flex-row justify-between items-center py-4 px-5">
+            <div className="bg-slate-200 h-[1px] w-full"></div>
+            <div className="flex flex-col justify-between items-start gap-y-2 py-4 px-5 md:flex-row md:flex-row">
                 <label className="text-sm"> Full name </label>
-                <input type="text" value={username} onChange={handleChange} className="text-sm px-4 py-2 bg-surface rounded-xl border border-surface-border"/>
+                <input type="text" value={username} onChange={handleChange} className="text-sm px-4 py-2 bg-surface rounded-xl border border-slate-200"/>
             </div>
-            <div className="bg-surface-border h-[1px] w-full"></div>
-            <div className="flex flex-row justify-between items-center py-4 px-5">
+            <div className="bg-slate-200 h-[1px] w-full"></div>
+            <div className="flex flex-col justify-between items-start gap-y-2 py-4 px-5 md:flex-row md:flex-row">
                 <label className="text-sm"> Email </label>
                 <p className="text-sm">{user?.email}</p>
             </div>
-            <div className="bg-surface-border h-[1px] w-full"></div>
-            <div className="flex flex-row justify-between items-center py-4 px-5">
+            <div className="bg-slate-200 h-[1px] w-full"></div>
+            <div className="flex flex-col justify-between items-start gap-y-2 py-4 px-5 md:flex-row md:flex-row">
                 <label className="text-sm"> Timezone </label>
-                <input type="text" className="text-sm px-4 py-2 bg-surface rounded-xl border border-surface-border"/>
+                <input type="text" className="text-sm px-4 py-2 bg-surface rounded-xl border border-slate-200"/>
             </div>
         </section>
     )
@@ -118,12 +129,12 @@ function NotificationSettings() {
     const { user } = useUser()
 
     return (
-        <section className="flex flex-col bg-white w-[50vw] rounded-xl border border-surface-border">
+        <section className="flex flex-col bg-white w-full rounded-xl border border-slate-200 lg:w-[50vw] ">
             <header className="flex flex-col py-4 px-5">
                 <h2 className="text-sm font-semibold"> Notification</h2>
                 <h3 className="text-gray text-xs"> Follow-up reminders and alerts </h3>
             </header>
-            <div className="bg-surface-border h-[1px] w-full"></div>
+            <div className="bg-slate-200 h-[1px] w-full"></div>
             <div className="flex flex-row justify-between items-center py-4 px-5">
                 <div>
                     <label className="text-sm"> Follow-up reminders </label>
@@ -131,7 +142,7 @@ function NotificationSettings() {
                 </div>
                 <Switch/>
             </div>
-            <div className="bg-surface-border h-[1px] w-full"></div>
+            <div className="bg-slate-200 h-[1px] w-full"></div>
             <div className="flex flex-row justify-between items-center py-4 px-5">
                 <div>
                     <label className="text-sm"> Weekly summary </label>
@@ -139,8 +150,8 @@ function NotificationSettings() {
                 </div>
                 <Switch/>
             </div>
-            <div className="bg-surface-border h-[1px] w-full"></div>
-            <div className="flex flex-row justify-between items-center py-4 px-5">
+            <div className="bg-slate-200 h-[1px] w-full"></div>
+            <div className="flex flex-col items-start gap-y-2 py-4 px-5 md:flex-row justify-between lg:items-center ">
                 <label className="text-sm"> Reminder Email </label>
                 <p className="text-sm">{user?.email}</p>
             </div>
@@ -150,12 +161,12 @@ function NotificationSettings() {
 
 function IntegrationSettings() {
     return (
-        <section className="flex flex-col bg-white w-[50vw] rounded-xl border border-surface-border">
+        <section className="flex flex-col bg-white w-full lg:w-[50vw] rounded-xl border border-slate-200">
             <header className="flex flex-col py-4 px-5">
                 <h2 className="text-sm font-semibold"> Integrations </h2>
                 <h3 className="text-gray text-xs"> Connected services </h3>
             </header>
-            <div className="bg-surface-border h-[1px] w-full"></div>
+            <div className="bg-slate-200 h-[1px] w-full"></div>
             <div className="flex flex-row justify-between items-center py-4 px-5">
                 <div>
                     <label className="text-sm"> Gemini API </label>
@@ -163,7 +174,7 @@ function IntegrationSettings() {
                 </div>
                 <div className="text-[10px] font-semibold py-[2px] px-[8px] rounded-full capitalize bg-green-badge-bg text-green-badge"> Connected </div>
             </div>
-            <div className="bg-surface-border h-[1px] w-full"></div>
+            <div className="bg-slate-200 h-[1px] w-full"></div>
             <div className="flex flex-row justify-between items-center py-4 px-5">
                 <div>
                     <label className="text-sm"> Resend</label>
@@ -171,7 +182,7 @@ function IntegrationSettings() {
                 </div>
                 <div className="text-[10px] font-semibold py-[2px] px-[8px] rounded-full capitalize bg-green-badge-bg text-green-badge"> Connected </div>
             </div>
-            <div className="bg-surface-border h-[1px] w-full"></div>
+            <div className="bg-slate-200 h-[1px] w-full"></div>
             <div className="flex flex-row justify-between items-center py-4 px-5">
                 <div>
                     <label className="text-sm"> Plan</label>
@@ -208,26 +219,39 @@ function DangerZoneSettings() {
     }
 
     return (
-        <section className="flex flex-col bg-white w-[50vw] rounded-xl border border-surface-border">
+        <section className="flex flex-col bg-white w-full rounded-xl border border-slate-200 lg:w-[50vw]">
             <header className="flex flex-col py-4 px-5">
                 <h2 className="text-sm font-semibold"> Danger Zone  </h2>
                 <h3 className="text-gray text-xs"> Irreversible actions </h3>
             </header>
-            <div className="bg-surface-border h-[1px] w-full"></div>
-            <div className="flex flex-row justify-between items-center py-4 px-5">
+            <div className="bg-slate-200 h-[1px] w-full"></div>
+            <div className="flex flex-col justify-between items-start gap-y-2 py-4 px-5 md:flex-row lg:items-center">
                 <div>
                     <label className="text-sm"> Delete all applications </label>
                     <p className="text-gray text-xs"> Permanently removes all your job data </p>
                 </div>
-                <ButtonIcon label={"Delete all"} onClick={handleDeleteAllApplications} className="text-delete-main font-semibold px-4 py-2 border border-delete-border transition hover:bg-delete-bg"/>
+                <ButtonIcon 
+                    labelOptions={{label: "Delete all"}} 
+                    buttonOptions={{
+                        onClick: handleDeleteAllApplications,
+                        className: "text-red-600 font-semibold rounded-lg px-4 py-2 border border-delete-border cursor-pointer transition hover:bg-red-50",
+                        arialLabel: "delete all application"
+                    }}/>
             </div>
-            <div className="bg-surface-border h-[1px] w-full"></div>
-            <div className="flex flex-row justify-between items-center py-4 px-5">
+            <div className="bg-slate-200 h-[1px] w-full"></div>
+            <div className="flex flex-col justify-between items-start gap-y-2 py-4 px-5 md:flex-row lg:items-center">
                 <div>
                     <label className="text-sm"> Delete account </label>
                     <p className="text-gray text-xs"> Permanently deletes your account and all data </p>
                 </div>
-                <ButtonIcon label={"Delete account"} onClick={handleDeleteUserAccount} className="text-delete-main font-semibold px-4 py-2 border border-delete-border transition hover:bg-delete-bg"/>
+                <ButtonIcon 
+                    labelOptions={{label: "Delete account", className: "font-semibold transition"}} 
+                    buttonOptions={{
+                        onClick: handleDeleteUserAccount,
+                        className: " cursor-pointer px-4 py-2 border border-delete-border rounded-lg transition hover:bg-red-50 text-red-600",
+                        arialLabel: "delete account"
+                    }} 
+                />
             </div>
         </section>
     )
@@ -250,15 +274,29 @@ function SimpleSkeletonLoader(){
 
 function PopUpDeleteModal({onClose, onConfirm, label, body} : ModalContentProps) {
     return (
-        <div className="flex flex-col bg-white h-auto w-[25vw] p-6 gap-y-4 rounded-xl bg-white border border-surface-border"> 
+        <div className="flex flex-col bg-white h-auto w-full p-6 gap-y-4 rounded-xl bg-white border border-slate-200 md:w-[50vw] xl:w-[25vw]"> 
             <div className="p-2 bg-delete-bg border border-delete-border text-delete-main rounded-md w-fit">
-                <IconComponent icon={OctagonAlert} className="" size={20} rounded-xl/>
+                <IconComponent icon={OctagonAlert} className="text-red-600" size={20} rounded-xl/>
             </div>
             <h2 className={`font-bold ${robotoCondensed}`}> {label} </h2>
             <p className="leading-relaxed text-xs"> {body} This action cannot be undone. </p>
             <div className="flex flex-row justify-end gap-x-4">
-                <ButtonIcon onClick={onClose} label="Cancel" className="px-4 py-2 font-semibold border text-gray border-surface-border"/>
-                <ButtonIcon onClick={onConfirm} label="Yes, delete it" className="px-4 py-2 text-white bg-delete-main font-semibold"/>
+                <ButtonIcon 
+                    buttonOptions={{
+                        onClick: onClose,
+                        className: "px-4 py-2 font-semibold border rounded-xl text-black border-slate-200 cursor-pointer",
+                        arialLabel: "cancel"
+                    }} 
+                    labelOptions={{label: "Cancel"}} 
+                />
+                <ButtonIcon 
+                    buttonOptions={{
+                        onClick: onConfirm,
+                        className: "px-4 py-2 bg-red-600 rounded-lg border-slate-200 cursor-pointer",
+                        arialLabel: "confirm"
+                    }} 
+                    labelOptions={{label: "Yes, delete it", className:"  text-white font-semibold "}} 
+                />
             </div>
         </div>
     )
