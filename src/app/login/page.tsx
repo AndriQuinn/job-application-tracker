@@ -29,8 +29,8 @@ function Header() {
 function AuthSection() {
     return (
             <div className="flex flex-col rounded-xl border border-slate-200/40 gap-y-10 p-8 bg-lightgray ">
-                <AuthMethod/>
-                <AuthForm/>                
+                {/* <AuthMethod/> */}
+                {/* <AuthForm/>                 */}
                 <CTASection/>
             </div>
     )
@@ -39,8 +39,22 @@ function AuthSection() {
 function AuthMethod() {
     return (
         <div className="flex flex-row p-[3px] w-full text-center bg-black rounded-sm">
-            <ButtonIcon labelOptions={{label: "Sign in"}} buttonOptions={{className:"flex-1 p-1 text-white font-bold bg-slate-200/10 rounded-sm", defaultStyle: true, arialLabel: "sign in"}}/>
-            <ButtonIcon labelOptions={{label: "Sign up"}} buttonOptions={{className:"flex-1 p-1 text-gray font-bold rounded-sm", defaultStyle: true, arialLabel: "sign up"}}/>
+            <ButtonIcon 
+                labelOptions={{label: "Sign in"}} 
+                buttonOptions={{
+                    className:"flex-1 p-1 text-white font-bold bg-slate-200/10 rounded-sm", 
+                    defaultStyle: true, 
+                    arialLabel: "sign in"
+                }}
+            />
+            <ButtonIcon 
+                labelOptions={{label: "Sign up"}} 
+                buttonOptions={{
+                    className:"flex-1 p-1 text-gray font-bold rounded-sm", 
+                    defaultStyle: true,
+                    arialLabel: "sign up"
+                }}
+            />
         </div>
     )
 }
@@ -73,7 +87,8 @@ function CTASection() {
 
     return(
         <div className="flex flex-col items-center gap-y-5 w-full">
-            <ButtonIcon 
+            {/* nahh I cant even  */}
+            {/* <ButtonIcon 
                 labelOptions={{label:"Sign in", className: "font-semibold text-white"}} 
                 buttonOptions={{className:"py-2 w-full rounded-lg bg-gradient-blue", defaultStyle: true, arialLabel: "sign in"}}
             />
@@ -81,13 +96,14 @@ function CTASection() {
                 <div className="flex-1 h-px border border-slate-200/20"></div>
                 <span className="text-sm text-gray">or</span>
                 <div className="flex-1 h-px border border-slate-200/20"></div>
-            </div>
+            </div> */}
+            <h2 className="text-white font-semibold"> Sign in with </h2>
             <ButtonIcon 
                 labelOptions={{label:"Continue with Google"}} 
                 buttonOptions={{
                     onClick: () => handleSignIn('google'), 
                     defaultStyle: true,
-                    className: "py-2 bg-black border border-gray w-full rounded-lg text-white text-[14px]", 
+                    className: "px-8 py-3 bg-black border border-gray w-full rounded-lg text-white text-[14px]", 
                     arialLabel: "continue with google"
                 }} 
                 iconOptions={{icon:"/google.svg", alt:"github icon"}}
@@ -97,7 +113,7 @@ function CTASection() {
                 buttonOptions={{
                     onClick: () => handleSignIn('github'), 
                     defaultStyle: true,
-                    className:"py-2 bg-black border border-gray w-full rounded-lg text-white text-[14px]", 
+                    className:"px-8 py-3 bg-black border border-gray w-full rounded-lg text-white text-[14px]", 
                     arialLabel: "continue with github"
                 }} 
                 iconOptions={{icon: "/github.svg", alt:"github icon"}}
