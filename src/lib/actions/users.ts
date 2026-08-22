@@ -14,6 +14,9 @@ import { ServerActionResponse } from '@/types/ServerActionResponse';
 import { checkActionRateLimit, checkUserRateLimit } from '../redis/ratelimit';
 import { invalidateCache } from '../redis/cache';
 import { RedisKeys } from '../redis/redisKey';
+import { getRedis} from '../redis/redis';
+
+const redis = await getRedis()
 
 /**
  * Deletes a single job application belonging to the current user.
@@ -60,11 +63,16 @@ export async function deleteApplication(applicationId: string): Promise<ServerAc
             return errorActionResponse({message: "Failed to delete application",})
         }
 
-        await invalidateCache(`user:${user!.id}:dashboard-stat`)
-        await invalidateCache(`user:${user!.id}:recent-applications`)
-        await invalidateCache(`user:${user!.id}:all-applications`)
-        await invalidateCache(`user:${user!.id}:applications:${applicationId}`)
-        
+        const keysToDelete = [
+            RedisKeys.applicationCache(user.id, applicationId),
+            RedisKeys.statsByUser(user.id),
+            RedisKeys.allApplicationsByStatus(user.id),
+            RedisKeys.recentApplicationsByUser(user.id)
+        ]
+
+        await Promise.all(keysToDelete.map(key => redis?.del(key)))
+
+        revalidatePath("/applications")
         return successActionResponse({message: "Success in deleting application"})
 
     } catch (err) {
@@ -162,10 +170,14 @@ export async function deleteAllApplications(): Promise<ServerActionResponse> {
             console.log('Server error - In deleting all applications', error)
             return errorActionResponse({message: "Failed to delete all application"})
         }
-        
-        await invalidateCache(`user:${user!.id}:dashboard-stat`)
-        await invalidateCache(`user:${user!.id}:recent-applications`)
-        await invalidateCache(`user:${user!.id}:all-applications`)
+
+        const keysToDelete = [
+            RedisKeys.statsByUser(user.id),
+            RedisKeys.allApplicationsByStatus(user.id),
+            RedisKeys.recentApplicationsByUser(user.id)
+        ]
+
+        await Promise.all(keysToDelete.map(key => invalidateCache(key)))
 
         return successActionResponse({message: "Success in deleting all applications"})
 
@@ -261,9 +273,13 @@ export async function addNewApplication(
             return errorActionResponse({message: "Failed to add new application"})
         }
 
-        await invalidateCache(`user:${user!.id}:dashboard-stat`)
-        await invalidateCache(`user:${user!.id}:recent-applications`)
-        await invalidateCache(`user:${user!.id}:all-applications`)
+        const keysToDelete = [
+            RedisKeys.statsByUser(user.id),
+            RedisKeys.allApplicationsByStatus(user.id),
+            RedisKeys.recentApplicationsByUser(user.id)
+        ]
+
+        await Promise.all(keysToDelete.map(key => invalidateCache(key)))
 
         return successActionResponse({message: "Success to add new application"})
 
@@ -345,7 +361,14 @@ export async function updateApplication(
             return errorActionResponse({message: "Error in updating application"})
         }
 
-        await invalidateCache(`user:${user!.id}:applications:${applicationId}`)
+        const keysToDelete = [
+            RedisKeys.applicationCache(user.id, applicationId),
+            RedisKeys.statsByUser(user.id),
+            RedisKeys.allApplicationsByStatus(user.id),
+            RedisKeys.recentApplicationsByUser(user.id)
+        ]
+
+        await Promise.all(keysToDelete.map(key => invalidateCache(key)))
 
         revalidatePath('/applications')
         return successActionResponse({message: "Success in updating application"})

@@ -30,7 +30,12 @@ export async function getApplicationStats(): Promise<{ allTime: UserStat, weekly
     const user = await requireUser(supabaseServer)
 
     const result = await checkRedisCache<{ allTime: UserStat, weekly: UserStat }>(RedisKeys.statsByUser(user.id))
-    if (result.hit) return result.body!
+    if (result.hit) {
+        console.log("Cache: ", result.hit)
+        return result.body!
+    }
+
+    console.log("Cache: ", result.hit)
 
     const [{ data: allTimeStats, error: allTimeError },{ data: weeklyStats, error: weeklyError }] = await Promise.all([
         supabaseServer.rpc('count_applications').maybeSingle(),

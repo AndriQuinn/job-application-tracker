@@ -1,5 +1,7 @@
-import { redis } from "./redis"
+import { getRedis } from "./redis"
 import { Ratelimit } from "@upstash/ratelimit"
+
+const redis = await getRedis()
 
 export const userRateLimit = redis ? 
     new Ratelimit({

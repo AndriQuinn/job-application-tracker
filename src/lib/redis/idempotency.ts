@@ -1,8 +1,10 @@
-import { redis } from "./redis"
+import { getRedis } from "./redis"
 
 type IdempotencyResult =
     | { blocked: true; response?: unknown }
     | { blocked: false }
+
+const redis  = await getRedis()
 
 export async function claimedIdempotencyKey(key: string, userId: string): Promise<IdempotencyResult> {
 

@@ -1,4 +1,4 @@
-import { redis } from "./redis"
+import { getRedis } from "./redis"
 
 type RedisCache<T>  = {
     hit: boolean,
@@ -6,6 +6,9 @@ type RedisCache<T>  = {
 }
 
 export async function checkRedisCache<T>(identifier: string): Promise<RedisCache<T>>  {
+
+    const redis = await getRedis()
+
 
     if (!redis) {
         console.log('Redis check cache is currenlty unavailable - Failed to initaliaze Redis')
@@ -15,21 +18,18 @@ export async function checkRedisCache<T>(identifier: string): Promise<RedisCache
     try {
         const result = await redis.get<T>(identifier)
         
-        if(result == null || result == undefined) {
-            console.log("Cache miss")
-            return { hit: false, body: null }
-        }
-
-        console.log('Cache hit')
+        if(result == null || result == undefined) return { hit: false, body: null }
 
         return { hit: true, body: result }
 
     } catch (err) {
-        return { hit: true, body: null }
+        return { hit: false, body: null }
     }
 }
 
 export async function setRedisCache<T>(identifier: string, body: T, ttl: number = 300) {
+
+    const redis = await getRedis()
 
     if (!redis) {
         console.log('Redis caching is currenlty unavailable - Failed to initaliaze Redis')
@@ -48,6 +48,8 @@ export async function setRedisCache<T>(identifier: string, body: T, ttl: number 
 }
 
 export async function invalidateCache(identifier: string) {
+
+    const redis = await getRedis()
 
     if (!redis) {
         console.log('Redis invalidation is currenlty unavailable - Failed to initaliaze Redis')

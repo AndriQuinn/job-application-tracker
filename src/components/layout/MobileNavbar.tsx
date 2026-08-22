@@ -68,10 +68,7 @@ function MenuBar({isOpen, setOpen}: {isOpen: boolean, setOpen: React.Dispatch<Re
                 <h2 className="text-gray text-xs font-semibold uppercase mb-2"> Menu </h2>
                 <ButtonIcon 
                     buttonOptions={{
-                        onClick: () => {
-                            setOpen(false)
-                            router.push("/dashboard")
-                        }, 
+                        onClick: () => router.push("/dashboard") , 
                         className: `px-2 rounded-md py-1 text-md justify-start w-full ${ pathName === "/dashboard" ? "bg-active-nav text-blue": "text-gray transition hover:bg-slate-50 hover:text-black"}`,
                         defaultStyle: true,
                         arialLabel: "go to dashboard"
@@ -81,10 +78,7 @@ function MenuBar({isOpen, setOpen}: {isOpen: boolean, setOpen: React.Dispatch<Re
                 />
                 <ButtonIcon 
                     buttonOptions={{
-                        onClick: () => {
-                            setOpen(false)
-                            router.push("/applications")
-                        },
+                        onClick: () => router.push("/applications"),
                         className: `px-2 rounded-md py-1 text-md justify-start w-full ${ pathName.startsWith("/applications") ? "bg-active-nav text-blue": "text-gray transition hover:bg-slate-50 hover:text-black"}`,
                         defaultStyle: true,
                         arialLabel: "go to applications"
@@ -94,10 +88,7 @@ function MenuBar({isOpen, setOpen}: {isOpen: boolean, setOpen: React.Dispatch<Re
                 />
                 <ButtonIcon 
                     buttonOptions={{
-                        onClick: () => {
-                            setOpen(false)
-                            router.push("/cover-letter")
-                        },
+                        onClick: () => router.push("/cover-letter"),
                         className: `px-2 rounded-md py-1 text-md justify-start w-full ${ pathName === "/cover-letter" ? "bg-active-nav text-blue": "text-gray transition hover:bg-slate-50 hover:text-black"}`,
                         defaultStyle: true,
                         arialLabel: "go to cover letter"
@@ -110,10 +101,7 @@ function MenuBar({isOpen, setOpen}: {isOpen: boolean, setOpen: React.Dispatch<Re
                 <h2 className="text-gray text-xs uppercase mb-2"> Account </h2>
                 <ButtonIcon 
                     buttonOptions={{
-                        onClick: () => {
-                            setOpen(false)
-                            router.push("/settings")
-                        },
+                        onClick: () => router.push("/settings"),
                         className: `px-2 rounded-md py-1 text-md justify-start w-full ${ pathName === "/settings" ? "bg-active-nav text-blue": "text-gray transition hover:bg-slate-50 hover:text-black"}`,
                         defaultStyle: true,
                         arialLabel: "go to settings"
