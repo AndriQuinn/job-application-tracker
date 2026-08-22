@@ -1,11 +1,11 @@
 
 'use client'
 
-import { createContext, JSX, useContext, useState } from "react"
+import { createContext, useContext, useState } from "react"
 
 type LetterContextType = {
     coverLetter: string | React.ReactNode
-    setCoverLetter: (...args: any) => void
+    setCoverLetter: React.Dispatch<React.SetStateAction<string | React.ReactNode>>
 }
 
 const LetterContext = createContext<LetterContextType | null>(null)

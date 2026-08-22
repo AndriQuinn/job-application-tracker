@@ -1,7 +1,6 @@
 "use client"
 
 import { createContext, useContext, useState } from "react"
-import Modal from "@/components/Modal"
 
 type ToggleModalType = {
     open: boolean

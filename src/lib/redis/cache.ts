@@ -23,6 +23,7 @@ export async function checkRedisCache<T>(identifier: string): Promise<RedisCache
         return { hit: true, body: result }
 
     } catch (err) {
+        console.log("Error in checking redis cache: ", err)
         return { hit: false, body: null }
     }
 }

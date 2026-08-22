@@ -6,12 +6,12 @@ import IconComponent from "@/components/IconComponent."
 
 export default function ErrorBoundary({
     error,
-    reset,
 }: {
     error: Error & { digest?: string }
     reset: () => void
 }) {
 
+    console.log("Error: ",error)
     const router = useRouter()
 
     return (

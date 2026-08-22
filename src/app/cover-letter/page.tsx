@@ -169,6 +169,7 @@ function GeneratedCoverLetterSection() {
             URL.revokeObjectURL(url)
 
         } catch(err) {
+            console.log(err)
             toast.error("Sorry document downloading is currently unavailable")
         }
     }

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 export default async function DashBoardPage() {
 
     const supabase = await createSupabaseServerClient()
-    const { data: { user }, error } = await supabase.auth.getUser()
+    const { data: { user } } = await supabase.auth.getUser()
     const userStat = await getApplicationStats()
     
     return (

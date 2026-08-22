@@ -13,3 +13,5 @@ export const InputComponent = forwardRef<HTMLInputElement, InputProps>(
          </div>
     )
 )
+
+InputComponent.displayName = "InputComponent"

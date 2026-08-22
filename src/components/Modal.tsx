@@ -5,21 +5,11 @@ import "@/app/globals.css"
 import { useModal } from "@/context/ModalContext"
 import { useEffect, useRef } from "react";
 
-type ContentProps = {
-    children: React.ReactNode
-    open: boolean
-}
-
-type ModalProps = {
-    children?: React.ReactNode
-}
-
-export default function Modal({ children } : ModalProps) {
+export default function Modal() {
 
     const modalRef = useRef<HTMLDivElement>(null)
     const { open, setOpen, content } = useModal();
     const openClass = open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-    const handleToggleModal = () => setOpen(!open)
 
     useEffect(() => {
 
@@ -33,7 +23,7 @@ export default function Modal({ children } : ModalProps) {
 
             if (!open) return
 
-            if (e.key === "Escape") setOpen(!open)
+            if (e.key === "Escape") setOpen(false)
 
             if (e.key === "Tab") {
                 const focusable = modalRef.current?.querySelectorAll(
@@ -71,7 +61,6 @@ export default function Modal({ children } : ModalProps) {
     return (
         <div className={`flex flex-col justify-center items-center bg-white/10 backdrop-blur-xs border border-white/20 rounded-xl fixed z-50 inset-0 overflow-hidden transition-all ${openClass}`} tabIndex={-1} ref={modalRef}>
             {content}
-            {/* {children} */}
         </div>
     )
 }

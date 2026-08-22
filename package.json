@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint .",
     "gen:types": "npx supabase login && npx supabase gen types typescript --project-id mkoltkfwdrxhjphipris > src/types/supabase.ts"
   },
   "dependencies": {

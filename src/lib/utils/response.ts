@@ -3,12 +3,12 @@ import { ServerActionResponse } from "@/types/ServerActionResponse"
 
 // success response
 export function successResponse(content: string, status = 200, type?: string): ApiResponse {
-    return { ok: true, status, content, message: 'Success' }
+    return { ok: true, status, content, message: 'Success' , type: type}
 }
 
 // error response
 export function errorResponse(message: string, status= 500, type?: string): ApiResponse {
-    return { ok: false, status, content: '', message}
+    return { ok: false, status, content: '', message, type: type}
 }
 
 export function successActionResponse<T>(params: ServerActionResponse): ServerActionResponse<T> {

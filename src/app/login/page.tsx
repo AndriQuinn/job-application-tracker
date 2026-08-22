@@ -36,40 +36,40 @@ function AuthSection() {
     )
 }
 
-function AuthMethod() {
-    return (
-        <div className="flex flex-row p-[3px] w-full text-center bg-black rounded-sm">
-            <ButtonIcon 
-                labelOptions={{label: "Sign in"}} 
-                buttonOptions={{
-                    className:"flex-1 p-1 text-white font-bold bg-slate-200/10 rounded-sm", 
-                    defaultStyle: true, 
-                    arialLabel: "sign in"
-                }}
-            />
-            <ButtonIcon 
-                labelOptions={{label: "Sign up"}} 
-                buttonOptions={{
-                    className:"flex-1 p-1 text-gray font-bold rounded-sm", 
-                    defaultStyle: true,
-                    arialLabel: "sign up"
-                }}
-            />
-        </div>
-    )
-}
+// function AuthMethod() {
+//     return (
+//         <div className="flex flex-row p-[3px] w-full text-center bg-black rounded-sm">
+//             <ButtonIcon 
+//                 labelOptions={{label: "Sign in"}} 
+//                 buttonOptions={{
+//                     className:"flex-1 p-1 text-white font-bold bg-slate-200/10 rounded-sm", 
+//                     defaultStyle: true, 
+//                     arialLabel: "sign in"
+//                 }}
+//             />
+//             <ButtonIcon 
+//                 labelOptions={{label: "Sign up"}} 
+//                 buttonOptions={{
+//                     className:"flex-1 p-1 text-gray font-bold rounded-sm", 
+//                     defaultStyle: true,
+//                     arialLabel: "sign up"
+//                 }}
+//             />
+//         </div>
+//     )
+// }
 
-function AuthForm() {
-    return (
-        <form className="flex flex-col justify-center gap-y-2">
-            <label className="text-xs font-semibold text-left text-gray"> Email </label>
-            <input className="bg-black border border-gray rounded-md text-xs text-white p-2 transition focus:border-cyan focus:outline-none w-60 mx-1 placeholder:text-gray" placeholder="you@gmail.com"/>
-            <label className="text-xs font-semibold text-left text-gray"> Password  </label>
-            <input className="bg-black border border-gray rounded-md text-xs text-white p-2 transition focus:border-cyan focus:outline-none w-60 mx-1 placeholder:text-gray" type="password"/>
-            <a className="text-xs font-semibold cursor-pointer text-cyan text-right"> Forgot password? </a>
-        </form>
-    )
-}
+// function AuthForm() {
+//     return (
+//         <form className="flex flex-col justify-center gap-y-2">
+//             <label className="text-xs font-semibold text-left text-gray"> Email </label>
+//             <input className="bg-black border border-gray rounded-md text-xs text-white p-2 transition focus:border-cyan focus:outline-none w-60 mx-1 placeholder:text-gray" placeholder="you@gmail.com"/>
+//             <label className="text-xs font-semibold text-left text-gray"> Password  </label>
+//             <input className="bg-black border border-gray rounded-md text-xs text-white p-2 transition focus:border-cyan focus:outline-none w-60 mx-1 placeholder:text-gray" type="password"/>
+//             <a className="text-xs font-semibold cursor-pointer text-cyan text-right"> Forgot password? </a>
+//         </form>
+//     )
+// }
 
 function CTASection() {
 

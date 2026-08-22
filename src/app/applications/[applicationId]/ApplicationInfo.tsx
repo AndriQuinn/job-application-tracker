@@ -73,7 +73,8 @@ function ApplicationInfoSection({application} : {application: Application}) {
         // only pick dirty fields
         const changes = Object.keys(dirtyFields).reduce((acc, key) => {
             const typedKey = key as keyof Application  // ✅ cast key once
-            acc[typedKey] = formData[typedKey] as any
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            acc[typedKey] = formData[typedKey] as any  // cast as any as typescript dont know if the key to value actually matches
             return acc
         }, {} as Partial<Application>)
         

@@ -3,7 +3,7 @@
 
 import "@/app/globals.css";
 import { ButtonIcon } from "../buttons/ButtonIcon";
-import { LayoutGrid, ChartBarBig, PencilLine, Settings, BadgeQuestionMark, Menu, Plus, X } from "lucide-react";
+import { LayoutGrid, ChartBarBig, PencilLine, Settings, Menu, Plus, X } from "lucide-react";
 import { usePathname } from "next/navigation"
 import IconComponent from "../IconComponent.";
 import { useState } from "react";

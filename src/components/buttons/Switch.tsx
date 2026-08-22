@@ -6,7 +6,7 @@ import { useState } from "react";
 
 export default function Switch() {
 
-    const [enabled, setEnabled] = useState<Boolean>(true)
+    const [enabled, setEnabled] = useState<boolean>(true)
 
     return (
         <button

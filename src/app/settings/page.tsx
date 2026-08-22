@@ -75,7 +75,7 @@ function ProfileSettings() {
     async function updateUsermame(username: string) {
         const supabase =  createSupabaseClient()
 
-        const { data, error } = await supabase.auth.updateUser({
+        const { error } = await supabase.auth.updateUser({
             data: { full_name: username }
         })
 
@@ -186,7 +186,7 @@ function IntegrationSettings() {
             <div className="flex flex-row justify-between items-center py-4 px-5">
                 <div>
                     <label className="text-sm"> Plan</label>
-                    <p className="text-gray text-xs"> You're on the free tier </p>
+                    <p className="text-gray text-xs"> You&apos;re on the free tier </p>
                 </div>
                 <div className="text-[10px] font-semibold py-[2px] px-[8px] rounded-full capitalize bg-yellow-badge-bg text-yellow-badge"> Free </div>
             </div>

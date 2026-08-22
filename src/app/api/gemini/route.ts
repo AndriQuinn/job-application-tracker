@@ -89,6 +89,7 @@ export async function POST(req: Request) {
         
 
     } catch (err) { 
+        console.log("Error in gemini api", err)
         return Response.json(
             { error: "Unauthorized", content: null, type:"AUTH"}, 
             { status: 401 }

@@ -13,7 +13,7 @@ export type ButtonOptions = {
     alt?: string
     type?: "button" | "submit" | "reset" | undefined
     disabled?: boolean
-    onClick?: (...args: any[]) => void | Promise<void>
+    onClick?: (...args: any[]) => void | Promise<void> // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
 type LabelOptions = {

@@ -61,7 +61,7 @@ function AddApplicationSection() {
         <main className="flex flex-col col-span-1 px-3 py-12 gap-y-8 lg:h-screen lg:overflow-y-auto min-[400px]:px-10 min-[600px]:px-32 md:px-8 lg:col-span-5">
             <header className="flex flex-col gap-y-1">
                 <h1 className={`text-black text-2xl font-semibold  ${robotoCondensed}`}> Add Application </h1>
-                <h2 className="text-gray text-sm"> Track a new job you've applied to or plan to apply for </h2>
+                <h2 className="text-gray text-sm"> Track a new job you&apos;ve applied to or plan to apply for </h2>
             </header>
             
                 <FormProvider {...methods}>
