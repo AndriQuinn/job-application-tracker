@@ -3,7 +3,7 @@ import IconComponent from "@/components/IconComponent.";
 import AppSideBar from "@/components/layout/AppSideBar";
 import { ArrowUp, LucideIcon } from "lucide-react";
 import { Plus, Folder, Clock, Activity, Coffee } from "lucide-react";
-import { getApplicationStats, getRecentApplicaiton } from "@/lib/dal";
+import { getApplicationStats, getRecentApplication } from "@/lib/dal";
 import { robotoCondensed } from "@/fonts/Fonts";
 import { StatusIndicatorComponent} from "@/components/Status";
 import { UserStat, StatusType } from "@/types";
@@ -117,7 +117,7 @@ function MetricCard({ icon, label, value, report = 0 } : MetricCardProps) {
 
 async function RecentActivitiesSection() {
 
-    const recentApplications = await getRecentApplicaiton()
+    const recentApplications = await getRecentApplication()
 
     return (
         <section className="flex flex-col lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5">

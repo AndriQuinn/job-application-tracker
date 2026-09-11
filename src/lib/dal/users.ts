@@ -78,7 +78,7 @@ export async function getApplicationStats(): Promise<{ allTime: UserStat, weekly
  *
  * @returns A list of recent job applications, or an empty array if the query fails.
  */
-export async function getRecentApplicaiton(): Promise<Application[]> {
+export async function getRecentApplication(): Promise<Application[]> {
 
     const supabaseServer = await createSupabaseServerClient()
 

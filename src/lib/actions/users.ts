@@ -14,9 +14,6 @@ import { ServerActionResponse } from '@/types/ServerActionResponse';
 import { checkActionRateLimit, checkUserRateLimit } from '../redis/ratelimit';
 import { invalidateCache } from '../redis/cache';
 import { RedisKeys } from '../redis/redisKey';
-import { getRedis} from '../redis/redis';
-
-const redis = await getRedis()
 
 /**
  * Deletes a single job application belonging to the current user.
@@ -47,10 +44,10 @@ export async function deleteApplication(applicationId: string): Promise<ServerAc
         const user = await requireUser(supabaseServer)
 
         const { error: userRateLimit } = await checkUserRateLimit(RedisKeys.user(user.id))
-        if (userRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (userRateLimit) return errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
         
         const { error: actionRateLimit } = await checkActionRateLimit(RedisKeys.rateLimitAction("DELETE",user.id))
-        if (actionRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (actionRateLimit) return errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
     
         const { error: deleteApplicationError } = await supabaseServer 
             .from('applications')
@@ -70,7 +67,7 @@ export async function deleteApplication(applicationId: string): Promise<ServerAc
             RedisKeys.recentApplicationsByUser(user.id)
         ]
 
-        await Promise.all(keysToDelete.map(key => redis?.del(key)))
+        await Promise.all(keysToDelete.map(key => invalidateCache(key)))
 
         revalidatePath("/applications")
         return successActionResponse({message: "Success in deleting application"})
@@ -156,10 +153,10 @@ export async function deleteAllApplications(): Promise<ServerActionResponse> {
         const user = await requireUser(supabaseServer)
         
         const { error: userRateLimit } = await checkUserRateLimit(RedisKeys.user(user.id))
-        if (userRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (userRateLimit) return errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
         
         const { error: actionRateLimit } = await checkActionRateLimit(RedisKeys.rateLimitAction("DELETE_ALL_APP",user.id))
-        if (actionRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (actionRateLimit) return errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
         
         const { error } = await supabaseServer
             .from('applications')
@@ -227,10 +224,10 @@ export async function addNewApplication(
 
         // Rate Limit
         const { error: userRateLimit } = await checkUserRateLimit(RedisKeys.user(user.id))
-        if (userRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (userRateLimit) return successActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
         
         const { error: actionRateLimit } = await checkActionRateLimit(RedisKeys.rateLimitAction("ADD_APPLICATION",user.id))
-        if (actionRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (actionRateLimit) return successActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
 
         // Check if idempotency exist
         const idempotency = await claimedIdempotencyKey(idempotencyKey, user.id)
@@ -330,10 +327,10 @@ export async function updateApplication(
         const user = await requireUser(supabaseServer)
 
         const { error: userRateLimit } = await checkUserRateLimit(RedisKeys.user(user.id))
-        if (userRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (userRateLimit) return errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
         
         const { error: actionRateLimit } = await checkActionRateLimit(RedisKeys.rateLimitAction("UPDATE_APPLICATION",user.id))
-        if (actionRateLimit) errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
+        if (actionRateLimit) return errorActionResponse({message: "Too many request", type: "RATELIMIT_EXCEED"})
 
         // Check if idempotency exist
         const idempotency = await claimedIdempotencyKey(idempotencyKey, user.id)

@@ -11,10 +11,10 @@ export function errorResponse(message: string, status= 500, type?: string): ApiR
     return { ok: false, status, content: '', message, type: type}
 }
 
-export function successActionResponse<T>(params: ServerActionResponse): ServerActionResponse<T> {
+export function successActionResponse<T>(params: ServerActionResponse<T>): ServerActionResponse<T> {
     return { success: true, message: params.message, content: params.content, type: params.type}
 }
 
-export function errorActionResponse<T>(params: ServerActionResponse): ServerActionResponse<T> {
+export function errorActionResponse<T>(params: ServerActionResponse<T>): ServerActionResponse<T> {
     return { success: false, message: params.message, content: params.content, type: params.type}
 }
