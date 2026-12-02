@@ -77,7 +77,7 @@ function CTASection() {
         await supabaseClient.auth.signInWithOAuth({
             provider,
             options: {
-                redirectTo: 'http://localhost:3000/login/callback',
+                redirectTo: 'https://traba-lac.vercel.app/login/callback',
                 queryParams: {
                     access_type: 'offline',
                 },
